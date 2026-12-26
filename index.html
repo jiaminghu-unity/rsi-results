@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Harness RSI：各版本结果</title>
+<style>
+:root{--paper:#f5f6f4;--card:#fff;--ink:#1b2327;--muted:#5a666c;--line:#d5dad8;--head:#eef1ef;--accent:#1d5c7a;
+--ok:#1f6f43;--ok-soft:#dff0e6;--wait:#8a5a00;--wait-soft:#f7ead0;--drop:#a3271f;--drop-soft:#f8dfdc;--base-soft:#e4e8e6;
+--body:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",Helvetica,Arial,sans-serif;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#14191c;--card:#1c2327;--ink:#e6ebec;--muted:#9aa7ad;--line:#334045;
+--head:#232b2f;--accent:#7fbcd8;--ok:#7fd0a0;--ok-soft:#1c3527;--wait:#e4b866;--wait-soft:#3a2f17;--drop:#f0948b;--drop-soft:#40211e;--base-soft:#2a3236}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+main{max-width:1040px;margin:0 auto;padding:32px 20px 72px;display:flex;flex-direction:column;gap:40px}
+section,header{display:flex;flex-direction:column;gap:12px;min-width:0}
+h1,h2,h3,p,ul,dl{margin:0}
+h1{font-size:30px;line-height:1.25;font-weight:700}
+h2{font-size:22px;line-height:1.3;font-weight:700;padding-top:14px;border-top:3px solid var(--ink)}
+h3{font-size:17px;font-weight:700;margin-top:10px}
+p,li{max-width:46em}
+code{font-family:var(--mono);font-size:.86em}
+.small,small{font-size:13px;color:var(--muted)}
+.set{color:var(--muted);font-size:14.5px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{padding:7px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+tbody tr:last-child>*{border-bottom:0}
+thead th{background:var(--head);font-size:13.5px;font-weight:700;vertical-align:bottom}
+thead th small,tbody th small{display:block;font-weight:400;line-height:1.35}
+tbody th{font-weight:400}
+tr.grp th{font-size:12.5px;color:var(--muted);text-align:center;border-bottom:0;padding-bottom:2px}
+table.num{min-width:600px}
+table.num td,table.num thead th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.num tr.grp th{text-align:center}
+table.num tbody th{white-space:normal;min-width:11em}
+table.tasks td{white-space:normal}
+table.tasks tbody th{font-family:var(--mono);font-size:13px;min-width:0;white-space:nowrap}
+small.ch{display:inline-block;min-width:4.9em;text-align:right}
+small.sub{display:block;line-height:1.3}
+tr.info td,tr.info th{color:var(--muted);font-size:13px;background:var(--paper)}
+tr.info td{line-height:1.4}
+[data-split="3"] tr>*:nth-child(3),[data-split="4"] tr:not(.grp)>*:nth-child(4),[data-split="4"] tr.grp>*:nth-child(3){border-left:2px solid var(--ink)}
+table.ver{min-width:680px}
+table.ver tbody th{font-weight:700;white-space:nowrap;width:1%}
+table.ver tbody th small{font-weight:400}
+table.ver td:last-child{width:28%}
+.pill{display:inline-block;padding:2px 10px;border-radius:12px;font-size:13px;font-weight:600;line-height:1.45}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.wait{background:var(--wait-soft);color:var(--wait)}
+.pill.drop{background:var(--drop-soft);color:var(--drop)}
+.pill.base{background:var(--base-soft);color:var(--muted)}
+details{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:0}
+details>summary{cursor:pointer;padding:10px 14px;font-weight:600;font-size:14.5px}
+details>.tw{border:0;border-top:1px solid var(--line);border-radius:0 0 8px 8px}
+dl.terms{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;font-size:14.5px}
+dl.terms dt{font-weight:700}
+dl.terms dd{margin:0;max-width:44em}
+@media (max-width:560px){h1{font-size:24px}h2{font-size:19px}main{padding:20px 12px 56px;gap:32px}dl.terms{grid-template-columns:1fr;gap:2px 0}dl.terms dd{margin-bottom:8px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Harness RSI：各版本结果</h1>
+<p class="set">每测完一个新版本就更新这一页。最后更新：2026-12-26 5:35 PM（美东时间）。</p>
+</header>
+
+<section id="versions">
+<h2>版本</h2>
+<div class="tw"><table class="ver"><thead><tr><th scope="col">版本<small>我们自己副本里的分支 · commit</small></th><th scope="col">改了什么</th><th scope="col">状态</th></tr></thead><tbody>
+<tr><th scope="row">原版<small><code>b20/baseline · 2bd6b5a0</code></small></th><td>没有改动的 harness（公司固定的那个版本）。所有修改都从它开始。</td><td><span class="pill base">对照</span></td></tr>
+<tr><th scope="row">V0<small><code>b20/fix-second-return-value · 6e959db5</code></small></th><td>原版 + 2 处说明文字修正：① 说明书补一句“一个脚本调用另一个脚本时，只有第一个返回值能传回来”；② 读组件属性的报错补一句“值为空的属性不会出现在属性列表里”。</td><td><span class="pill ok">已接受（12-24），之后的修改都以它为起点</span></td></tr>
+<tr><th scope="row">11 处修正版<small><code>b20/fix-docs-batch1 · f1d2f080</code></small></th><td>V0 + 9 处说明文字修正。</td><td><span class="pill drop">已放弃（12-24），没有在 held-out 上测过</span></td></tr>
+<tr><th scope="row">V1<small><code>b20/fix-false-tool-text · 573c9ad9</code></small></th><td>V0 + 5 处“工具返回给 agent 的文字说错了”的修正：① 查资源的子对象时，子对象自己的空 id 挡住了正确的 id；② 结果太大时的提示，把查场景物体能用的参数说错了；③ 结果太大时给的摘要，字符串长度报成了转义后的长度；④ 结果已经换成摘要了，还附着“整个脚本已在上下文里”的说明；⑤ 一种计费报错把原因说错了。</td><td><span class="pill wait">已测完，接受还是退回：待定</span></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="heldout">
+<h2>全部 held-out：每个版本的结果</h2>
+<p class="set">37 个 task，每个 task 跑 3 个 trial，一共 111 个 trial。小字是相对前一列的变化（同一种 validator 之内）。两种 validator 的评分标准不同，分数不能跨组比；原版没有用新 validator 评过。</p>
+<div class="tw"><table class="num " data-split="4">
+<thead>
+<tr class="grp"><th></th><th colspan="2" scope="colgroup">旧 validator</th><th colspan="2" scope="colgroup">新 validator</th></tr>
+<tr><th scope="col">指标（每个 trial 的平均）</th><th scope="col">原版</th><th scope="col">V0</th><th scope="col">V0</th><th scope="col">V1</th></tr>
+</thead>
+<tbody>
+<tr class="info"><th scope="row">测试时间（美东）</th><td>12-22 12:47 AM<br>– 12-22 5:32 PM</td><td>12-22 12:47 AM<br>– 12-22 5:32 PM</td><td>12-24 11:23 PM<br>– 12-25 11:56 PM</td><td>12-25 4:57 PM<br>– 12-26 3:05 AM</td></tr>
+<tr class="info"><th scope="row">trial 数</th><td>111</td><td>111<small class="ch"></small></td><td>111</td><td>111<small class="ch"></small></td></tr>
+<tr><th scope="row">1 评分 AI 打的分（0–1）</th><td>0.912</td><td>0.910<small class="ch">−0.2%</small></td><td>0.904</td><td>0.931<small class="ch">+3.0%</small></td></tr>
+<tr><th scope="row">2 通过的 trial 数（通过 / 评了分）</th><td>61 / 111</td><td>60 / 111<small class="ch">−1.6%</small></td><td>56 / 111</td><td>68 / 111<small class="ch">+21.4%</small></td></tr>
+<tr><th scope="row">3 输入 token，没命中缓存</th><td>125,690</td><td>121,694<small class="ch">−3.2%</small></td><td>127,460</td><td>124,836<small class="ch">−2.1%</small></td></tr>
+<tr><th scope="row">3 输入 token，命中缓存</th><td>4,213,626</td><td>4,059,048<small class="ch">−3.7%</small></td><td>4,448,934</td><td>4,242,938<small class="ch">−4.6%</small></td></tr>
+<tr><th scope="row">3 写入缓存的 token</th><td>0</td><td>0<small class="ch"></small></td><td>0</td><td>0<small class="ch"></small></td></tr>
+<tr><th scope="row">3 输出 token</th><td>44,543</td><td>44,988<small class="ch">+1.0%</small></td><td>44,943</td><td>45,655<small class="ch">+1.6%</small></td></tr>
+<tr><th scope="row">3 token 合计</th><td>4,383,859</td><td>4,225,730<small class="ch">−3.6%</small></td><td>4,621,336</td><td>4,413,429<small class="ch">−4.5%</small></td></tr>
+<tr><th scope="row">4 缓存命中率 %</th><td>97.1</td><td>97.1<small class="ch">±0.0%</small></td><td>97.2</td><td>97.1<small class="ch">−0.1%</small></td></tr>
+<tr><th scope="row">5 模型调用次数</th><td>36.0</td><td>35.3<small class="ch">−2.0%</small></td><td>37.8</td><td>36.1<small class="ch">−4.5%</small></td></tr>
+<tr><th scope="row">6 计费点数</th><td>223.8</td><td>219.7<small class="ch">−1.8%</small></td><td>230.6</td><td>225.8<small class="ch">−2.1%</small></td></tr>
+<tr><th scope="row">7 等到第一个 token 的时间，秒</th><td>4.1</td><td>4.0<small class="ch">−1.4%</small></td><td>4.0</td><td>3.9<small class="ch">−2.7%</small></td></tr>
+<tr><th scope="row">8 模型用时，分钟</th><td>7.3</td><td>7.4<small class="ch">+1.2%</small></td><td>7.3</td><td>7.4<small class="ch">+1.2%</small></td></tr>
+<tr><th scope="row">9 整局用时，分钟</th><td>15.1</td><td>14.7<small class="ch">−2.9%</small></td><td>15.1</td><td>15.6<small class="ch">+3.5%</small></td></tr>
+<tr><th scope="row">10 第一个成功脚本的用时，分钟</th><td>4.0</td><td>4.3<small class="ch">+6.5%</small></td><td>4.0</td><td>3.8<small class="ch">−6.8%</small></td></tr>
+<tr><th scope="row">11 工具调用次数</th><td>39.2</td><td>37.9<small class="ch">−3.4%</small></td><td>40.4</td><td>39.0<small class="ch">−3.5%</small></td></tr>
+<tr><th scope="row">11 工具报错次数</th><td>0.86</td><td>0.83<small class="ch">−4.2%</small></td><td>0.94</td><td>0.90<small class="ch">−3.8%</small></td></tr>
+<tr><th scope="row">12 参数格式不合规次数</th><td>0.01</td><td>0.00<small class="ch">−100.0%</small></td><td>0.00</td><td>0.01<small class="ch">从 0 起</small></td></tr>
+<tr><th scope="row">13 查文档次数</th><td>22.9</td><td>22.5<small class="ch">−1.4%</small></td><td>23.8</td><td>22.8<small class="ch">−4.4%</small></td></tr>
+<tr><th scope="row">14 没启动的 trial 数</th><td>0</td><td>0<small class="ch"></small></td><td>0</td><td>0<small class="ch"></small></td></tr>
+<tr><th scope="row">14 超时的 trial 数</th><td>0</td><td>0<small class="ch"></small></td><td>0</td><td>0<small class="ch"></small></td></tr>
+<tr><th scope="row">14 服务报错的 trial 数</th><td>1</td><td>0<small class="ch"></small></td><td>1</td><td>2<small class="ch"></small></td></tr>
+<tr><th scope="row">14 引擎中止的 trial 数</th><td>0</td><td>0<small class="ch"></small></td><td>0</td><td>0<small class="ch"></small></td></tr>
+</tbody></table></div>
+<details>
+<summary>每个 task 的分数（3 个 trial 的平均）</summary>
+<div class="tw"><table class="num" data-split="4"><thead><tr class="grp"><th></th><th colspan="2" scope="colgroup">旧 validator</th><th colspan="2" scope="colgroup">新 validator</th></tr><tr><th scope="col">task</th><th scope="col">原版</th><th scope="col">V0</th><th scope="col">V0</th><th scope="col">V1</th></tr></thead><tbody>
+<tr><th scope="row">031</th><td>0.854<small class="sub">通过 0 / 3</small></td><td>0.849<small class="sub">通过 0 / 3</small></td><td>0.880<small class="sub">通过 0 / 3</small></td><td>0.888<small class="sub">通过 0 / 3</small></td></tr>
+<tr><th scope="row">090</th><td>0.897<small class="sub">通过 0 / 3</small></td><td>0.937<small class="sub">通过 3 / 3</small></td><td>0.927<small class="sub">通过 0 / 3</small></td><td>0.874<small class="sub">通过 0 / 3</small></td></tr>
+<tr><th scope="row">091</th><td>0.989<small class="sub">通过 3 / 3</small></td><td>0.958<small class="sub">通过 2 / 3</small></td><td>0.991<small class="sub">通过 3 / 3</small></td><td>0.985<small class="sub">通过 3 / 3</small></td></tr>
+<tr><th scope="row">401</th><td>0.736<small class="sub">通过 0 / 3</small></td><td>0.750<small class="sub">通过 0 / 3</small></td><td>0.689<small class="sub">通过 0 / 3</small></td><td>0.750<small class="sub">通过 0 / 3</small></td></tr>
+<tr><th scope="row">403</th><td>0.905<small class="sub">通过 2 / 3</small></td><td>0.892<small class="sub">通过 3 / 3</small></td><td>0.920<small class="sub">通过 2 / 3</small></td><td>0.946<small class="sub">通过 3 / 3</small></td></tr>
+<tr><th scope="row">404</th><td>0.932<small class="sub">通过 2 / 3</small></td><td>0.950<small class="sub">通过 3 / 3</small></td><td>0.893<small class="sub">通过 1 / 3</small></td><td>0.899<small class="sub">通过 1 / 3</small></td></tr>
+<tr><th scope="row">405</th><td>0.920<small class="sub">通过 0 / 3</small></td><td>0.915<small class="sub">通过 0 / 3</small></td><td>0.933<small class="sub">通过 0 / 3</small></td><td>0.918<small class="sub">通过 0 / 3</small></td></tr>
+<tr><th scope="row">406</th><td>0.872<small class="sub">通过 3 / 3</small></td><td>0.850<small class="sub">通过 3 / 3</small></td><td>0.929<small class="sub">通过 3 / 3</small></td><td>0.906<small class="sub">通过 3 / 3</small></td></tr>
+<tr><th scope="row">412</th><td>0.974<small class="sub">通过 2 / 3</small></td><td>0.980<small class="sub">通过 3 / 3</small></td><td>0.935<small class="sub">通过 2 / 3</small></td><td>0.984<small class="sub">通过 2 / 3</small></td></tr>
+<tr><th scope="row">413</th><td>0.937<small class="sub">通过 2 / 3</small></td><td>0.964<small class="sub">通过 3 / 3</small></td><td>0.810<small class="sub">通过 1 / 3</small></td><td>0.984<small class="sub">通过 2 / 3</small></td></tr>
+<tr><th scope="row">414</th><td>0.969<small class="sub">通过 2 / 3</small></td><td>0.893<small class="sub">通过 1 / 3</small></td><td>0.966<small class="sub">通过 3 / 3</small></td><td>0.887<small class="sub">通过 2 / 3</small></td></tr>
+<tr><th scope="row">417</th><td>0.709<small class="sub">通过 1 / 3</small></td><td>0.853<small class="sub">通过 2 / 3</small></td><td>0.634<small class="sub">通过 0 / 3</small></td><td>0.872<small class="sub">通过 2 / 3</small></td></tr>
+<tr><th scope="row">419</th><td>0.878<small class="sub">通过 0 / 3</small></td><td>0.835<small class="sub">通过 0 / 3</small></td><td>0.862<small class="sub">通过 0 / 3</small></td><td>0.926<small class="sub">通过 1 / 3</small></td></tr>
+<tr><th scope="row">429</th><td>0.917<small class="sub">通过 2 / 3</small></td><td>0.910<small class="sub">通过 2 / 3</small></td><td>0.971<small class="sub">通过 3 / 3</small></td><td>0.892<small class="sub">通过 2 / 3</small></td></tr>
+<tr><th scope="row">437</th><td>0.808<small class="sub">通过 2 / 3</small></td><td>0.853<small class="sub">通过 2 / 3</small></td><td>0.900<small class="sub">通过 2 / 3</small></td><td>0.941<small class="sub">通过 3 / 3</small></td></tr>
+<tr><th scope="row">442</th><td>0.984<small class="sub">通过 3 / 3</small></td><td>0.993<small class="sub">通过 3 / 3</small></td><td>0.830<small class="sub">通过 2 / 3</small></td><td>1.000<small class="sub">通过 3 / 3</small></td></tr>
+<tr><th scope="row">443</th><td>0.992<small class="sub">通过 3 / 3</small></td><td>0.996<small class="sub">通过 3 / 3</small></td><td>0.997<small class="sub">通过 3 / 3</small></td><td>0.973<small class="sub">通过 2 / 3</small></td></tr>
+<tr><th scope="row">444</th><td>0.963<small class="sub">通过 2 / 3</small></td><td>0.960<small class="sub">通过 2 / 3</small></td><td>0.957<small class="sub">通过 2 / 3</small></td><td>0.952<small class="sub">通过 2 / 3</small></td></tr>
+<tr><th scope="row">445</th><td>0.979<small class="sub">通过 3 / 3</small></td><td>0.965<small class="sub">通过 2 / 3</small></td><td>0.977<small class="sub">通过 2 / 3</small></td><td>0.989<small class="sub">通过 2 / 3</small></td></tr>
+<tr><th scope="row">446</th><td>0.820<small class="sub">通过 2 / 3</small></td><td>0.929<small class="sub">通过 2 / 3</small></td><td>0.983<small class="sub">通过 3 / 3</small></td><td>0.990<small class="sub">通过 3 / 3</small></td></tr>
+<tr><th scope="row">447</th><td>0.976<small class="sub">通过 3 / 3</small></td><td>0.996<small class="sub">通过 3 / 3</small></td><td>1.000<small class="sub">通过 3 / 3</small></td><td>0.985<small class="sub">通过 3 / 3</small></td></tr>
+<tr><th scope="row">448</th><td>0.869<small class="sub">通过 0 / 3</small></td><td>0.853<small class="sub">通过 0 / 3</small></td><td>0.943<small class="sub">通过 3 / 3</small></td><td>0.911<small class="sub">通过 1 / 3</small></td></tr>
+<tr><th scope="row">449</th><td>0.966<small class="sub">通过 3 / 3</small></td><td>0.933<small class="sub">通过 2 / 3</small></td><td>0.925<small class="sub">通过 1 / 3</small></td><td>0.956<small class="sub">通过 3 / 3</small></td></tr>
+<tr><th scope="row">495</th><td>0.945<small class="sub">通过 1 / 3</small></td><td>0.931<small class="sub">通过 0 / 3</small></td><td>0.944<small class="sub">通过 1 / 3</small></td><td>0.974<small class="sub">通过 2 / 3</small></td></tr>
+<tr><th scope="row">496</th><td>0.966<small class="sub">通过 3 / 3</small></td><td>0.947<small class="sub">通过 2 / 3</small></td><td>0.989<small class="sub">通过 3 / 3</small></td><td>0.981<small class="sub">通过 3 / 3</small></td></tr>
+<tr><th scope="row">497</th><td>0.946<small class="sub">通过 0 / 3</small></td><td>0.881<small class="sub">通过 0 / 3</small></td><td>0.902<small class="sub">通过 0 / 3</small></td><td>0.849<small class="sub">通过 0 / 3</small></td></tr>
+<tr><th scope="row">498</th><td>0.872<small class="sub">通过 0 / 3</small></td><td>0.915<small class="sub">通过 0 / 3</small></td><td>0.793<small class="sub">通过 0 / 3</small></td><td>0.827<small class="sub">通过 0 / 3</small></td></tr>
+<tr><th scope="row">499</th><td>0.987<small class="sub">通过 3 / 3</small></td><td>0.983<small class="sub">通过 1 / 3</small></td><td>0.965<small class="sub">通过 2 / 3</small></td><td>0.993<small class="sub">通过 3 / 3</small></td></tr>
+<tr><th scope="row">701</th><td>0.998<small class="sub">通过 3 / 3</small></td><td>0.985<small class="sub">通过 3 / 3</small></td><td>0.985<small class="sub">通过 3 / 3</small></td><td>0.991<small class="sub">通过 3 / 3</small></td></tr>
+<tr><th scope="row">704</th><td>0.994<small class="sub">通过 3 / 3</small></td><td>0.931<small class="sub">通过 2 / 3</small></td><td>0.784<small class="sub">通过 1 / 3</small></td><td>0.949<small class="sub">通过 2 / 3</small></td></tr>
+<tr><th scope="row">705</th><td>0.960<small class="sub">通过 2 / 3</small></td><td>0.937<small class="sub">通过 2 / 3</small></td><td>0.944<small class="sub">通过 1 / 3</small></td><td>0.976<small class="sub">通过 3 / 3</small></td></tr>
+<tr><th scope="row">706</th><td>0.913<small class="sub">通过 1 / 3</small></td><td>0.945<small class="sub">通过 2 / 3</small></td><td>0.945<small class="sub">通过 3 / 3</small></td><td>0.937<small class="sub">通过 3 / 3</small></td></tr>
+<tr><th scope="row">710</th><td>0.822<small class="sub">通过 1 / 3</small></td><td>0.859<small class="sub">通过 2 / 3</small></td><td>0.741<small class="sub">通过 1 / 3</small></td><td>0.862<small class="sub">通过 3 / 3</small></td></tr>
+<tr><th scope="row">711</th><td>0.909<small class="sub">通过 3 / 3</small></td><td>0.874<small class="sub">通过 1 / 3</small></td><td>0.876<small class="sub">通过 1 / 3</small></td><td>0.879<small class="sub">通过 1 / 3</small></td></tr>
+<tr><th scope="row">712</th><td>0.860<small class="sub">通过 0 / 3</small></td><td>0.895<small class="sub">通过 1 / 3</small></td><td>0.921<small class="sub">通过 1 / 3</small></td><td>0.956<small class="sub">通过 2 / 3</small></td></tr>
+<tr><th scope="row">713</th><td>0.862<small class="sub">通过 0 / 3</small></td><td>0.867<small class="sub">通过 0 / 3</small></td><td>0.878<small class="sub">通过 0 / 3</small></td><td>0.912<small class="sub">通过 0 / 3</small></td></tr>
+<tr><th scope="row">714</th><td>0.871<small class="sub">通过 1 / 3</small></td><td>0.704<small class="sub">通过 0 / 3</small></td><td>0.940<small class="sub">通过 0 / 3</small></td><td>0.957<small class="sub">通过 0 / 3</small></td></tr>
+</tbody></table></div>
+</details>
+</section>
+
+<section id="batches">
+<h2>每个修改版在自己 batch 上：改前和改后</h2>
+
+<h3>V0 的 batch：3 个 task</h3>
+<p class="set">V0 的 2 处修正来自这 3 个 task。每个 task 3 个 trial，一共 9 个 trial，旧 validator。小字是相对原版的变化。</p>
+<div class="tw"><table class="num ">
+<thead>
+<tr><th scope="col">指标（每个 trial 的平均）</th><th scope="col">原版<small>改前</small></th><th scope="col">V0<small>改后</small></th><th scope="col">11 处修正版<small>改后（已放弃）</small></th></tr>
+</thead>
+<tbody>
+<tr class="info"><th scope="row">测试时间（美东）</th><td>12-18</td><td>12-19 3:28 AM<br>– 12-19 1:13 PM</td><td>12-19 8:47 AM<br>– 12-19 1:13 PM</td></tr>
+<tr class="info"><th scope="row">trial 数</th><td>9</td><td>9<small class="ch"></small></td><td>9<small class="ch"></small></td></tr>
+<tr><th scope="row">1 评分 AI 打的分（0–1）</th><td>0.842</td><td>0.868<small class="ch">+3.1%</small></td><td>0.724<small class="ch">−14.0%</small></td></tr>
+<tr><th scope="row">2 通过的 trial 数（通过 / 评了分）</th><td>3 / 9</td><td>5 / 9<small class="ch">+66.7%</small></td><td>1 / 9<small class="ch">−66.7%</small></td></tr>
+<tr><th scope="row">3 输入 token，没命中缓存</th><td>120,654</td><td>103,753<small class="ch">−14.0%</small></td><td>104,066<small class="ch">−13.7%</small></td></tr>
+<tr><th scope="row">3 输入 token，命中缓存</th><td>3,954,447</td><td>3,274,450<small class="ch">−17.2%</small></td><td>2,871,864<small class="ch">−27.4%</small></td></tr>
+<tr><th scope="row">3 写入缓存的 token</th><td>0</td><td>0<small class="ch"></small></td><td>0<small class="ch"></small></td></tr>
+<tr><th scope="row">3 输出 token</th><td>35,255</td><td>36,094<small class="ch">+2.4%</small></td><td>32,645<small class="ch">−7.4%</small></td></tr>
+<tr><th scope="row">3 token 合计</th><td>4,110,356</td><td>3,414,298<small class="ch">−16.9%</small></td><td>3,008,575<small class="ch">−26.8%</small></td></tr>
+<tr><th scope="row">4 缓存命中率 %</th><td>97.0</td><td>96.9<small class="ch">−0.1%</small></td><td>96.5<small class="ch">−0.5%</small></td></tr>
+<tr><th scope="row">5 模型调用次数</th><td>34.3</td><td>31.2<small class="ch">−9.0%</small></td><td>27.7<small class="ch">−19.2%</small></td></tr>
+<tr><th scope="row">6 计费点数</th><td>200.4</td><td>180.8<small class="ch">−9.8%</small></td><td>164.4<small class="ch">−18.0%</small></td></tr>
+<tr><th scope="row">7 等到第一个 token 的时间，秒</th><td>4.4</td><td>4.1<small class="ch">−6.8%</small></td><td>4.0<small class="ch">−9.1%</small></td></tr>
+<tr><th scope="row">8 模型用时，分钟</th><td>5.9</td><td>5.9<small class="ch">±0.0%</small></td><td>5.1<small class="ch">−13.6%</small></td></tr>
+<tr><th scope="row">9 整局用时，分钟</th><td>11.2</td><td>10.6<small class="ch">−5.4%</small></td><td>9.8<small class="ch">−12.5%</small></td></tr>
+<tr><th scope="row">10 第一个成功脚本的用时，分钟</th><td>4.4</td><td>4.5<small class="ch">+2.3%</small></td><td>4.4<small class="ch">±0.0%</small></td></tr>
+<tr><th scope="row">11 工具调用次数</th><td>36.2</td><td>32.6<small class="ch">−9.9%</small></td><td>31.0<small class="ch">−14.4%</small></td></tr>
+<tr><th scope="row">11 工具报错次数</th><td>1.33</td><td>1.33<small class="ch">±0.0%</small></td><td>0.78<small class="ch">−41.4%</small></td></tr>
+<tr><th scope="row">12 参数格式不合规次数</th><td>0.00</td><td>0.00<small class="ch"></small></td><td>0.00<small class="ch"></small></td></tr>
+<tr><th scope="row">13 查文档次数</th><td>13.2</td><td>11.7<small class="ch">−11.4%</small></td><td>14.8<small class="ch">+12.1%</small></td></tr>
+<tr><th scope="row">14 没启动的 trial 数</th><td>0</td><td>0<small class="ch"></small></td><td>0<small class="ch"></small></td></tr>
+<tr><th scope="row">14 超时的 trial 数</th><td>0</td><td>0<small class="ch"></small></td><td>0<small class="ch"></small></td></tr>
+<tr><th scope="row">14 服务报错的 trial 数</th><td>0</td><td>0<small class="ch"></small></td><td>1<small class="ch"></small></td></tr>
+<tr><th scope="row">14 引擎中止的 trial 数</th><td>0</td><td>0<small class="ch"></small></td><td>0<small class="ch"></small></td></tr>
+</tbody></table></div>
+<div class="tw"><table class="num tasks"><thead><tr><th scope="col">task</th><th scope="col">原版<small>改前</small></th><th scope="col">V0<small>改后</small></th><th scope="col">11 处修正版<small>改后（已放弃）</small></th></tr></thead><tbody>
+<tr><th scope="row">sp-392f38dbbe6a</th><td>0.851 / 0.857 / 0.893<small class="sub">平均 0.867，通过 1 / 3</small></td><td>0.977 / 0.903 / 0.935<small class="sub">平均 0.938，通过 3 / 3</small></td><td>0.479 / 0.861 / 0.332<small class="sub">平均 0.557，通过 0 / 3</small></td></tr>
+<tr><th scope="row">sp-5495fd265c87</th><td>0.812 / 0.988 / 0.938<small class="sub">平均 0.913，通过 2 / 3</small></td><td>0.976 / 0.915 / 0.895<small class="sub">平均 0.928，通过 2 / 3</small></td><td>0.896 / 0.970 / 0.856<small class="sub">平均 0.907，通过 1 / 3</small></td></tr>
+<tr><th scope="row">sp-eaba1acf790d</th><td>0.738 / 0.762 / 0.738<small class="sub">平均 0.746，通过 0 / 3</small></td><td>0.738 / 0.738 / 0.738<small class="sub">平均 0.738，通过 0 / 3</small></td><td>0.714 / 0.691 / 0.714<small class="sub">平均 0.706，通过 0 / 3</small></td></tr>
+</tbody></table></div>
+
+<h3>V1 的 batch：batch 1，5 个 task</h3>
+<p class="set">V1 的 5 处修正来自这 5 个 task。每个 task 3 个 trial，一共 15 个 trial，新 validator。小字是相对 V0 的变化。</p>
+<div class="tw"><table class="num ">
+<thead>
+<tr><th scope="col">指标（每个 trial 的平均）</th><th scope="col">V0<small>改前</small></th><th scope="col">V1<small>改后</small></th></tr>
+</thead>
+<tbody>
+<tr class="info"><th scope="row">测试时间（美东）</th><td>12-25 8:48 AM<br>– 12-25 1:47 PM</td><td>12-25 4:58 PM<br>– 12-25 8:56 PM</td></tr>
+<tr class="info"><th scope="row">trial 数</th><td>15</td><td>15<small class="ch"></small></td></tr>
+<tr><th scope="row">1 评分 AI 打的分（0–1）</th><td>0.680</td><td>0.608<small class="ch">−10.6%</small></td></tr>
+<tr><th scope="row">2 通过的 trial 数（通过 / 评了分）</th><td>2 / 15</td><td>1 / 15<small class="ch">−50.0%</small></td></tr>
+<tr><th scope="row">3 输入 token，没命中缓存</th><td>121,606</td><td>115,971<small class="ch">−4.6%</small></td></tr>
+<tr><th scope="row">3 输入 token，命中缓存</th><td>4,384,064</td><td>4,211,246<small class="ch">−3.9%</small></td></tr>
+<tr><th scope="row">3 写入缓存的 token</th><td>0</td><td>0<small class="ch"></small></td></tr>
+<tr><th scope="row">3 输出 token</th><td>33,633</td><td>32,231<small class="ch">−4.2%</small></td></tr>
+<tr><th scope="row">3 token 合计</th><td>4,539,303</td><td>4,359,448<small class="ch">−4.0%</small></td></tr>
+<tr><th scope="row">4 缓存命中率 %</th><td>97.3</td><td>97.3<small class="ch">±0.0%</small></td></tr>
+<tr><th scope="row">5 模型调用次数</th><td>39.3</td><td>38.4<small class="ch">−2.2%</small></td></tr>
+<tr><th scope="row">6 计费点数</th><td>210.1</td><td>199.4<small class="ch">−5.1%</small></td></tr>
+<tr><th scope="row">7 等到第一个 token 的时间，秒</th><td>4.7</td><td>4.3<small class="ch">−7.4%</small></td></tr>
+<tr><th scope="row">8 模型用时，分钟</th><td>6.0</td><td>5.5<small class="ch">−7.2%</small></td></tr>
+<tr><th scope="row">9 整局用时，分钟</th><td>15.1</td><td>15.3<small class="ch">+1.1%</small></td></tr>
+<tr><th scope="row">10 第一个成功脚本的用时，分钟</th><td>2.1</td><td>2.1<small class="ch">+1.3%</small></td></tr>
+<tr><th scope="row">11 工具调用次数</th><td>44.4</td><td>46.0<small class="ch">+3.6%</small></td></tr>
+<tr><th scope="row">11 工具报错次数</th><td>0.87</td><td>0.93<small class="ch">+7.7%</small></td></tr>
+<tr><th scope="row">12 参数格式不合规次数</th><td>0.13</td><td>0.13<small class="ch">±0.0%</small></td></tr>
+<tr><th scope="row">13 查文档次数</th><td>18.7</td><td>18.4<small class="ch">−1.8%</small></td></tr>
+<tr><th scope="row">14 没启动的 trial 数</th><td>0</td><td>0<small class="ch"></small></td></tr>
+<tr><th scope="row">14 超时的 trial 数</th><td>0</td><td>0<small class="ch"></small></td></tr>
+<tr><th scope="row">14 服务报错的 trial 数</th><td>1</td><td>0<small class="ch"></small></td></tr>
+<tr><th scope="row">14 引擎中止的 trial 数</th><td>0</td><td>0<small class="ch"></small></td></tr>
+</tbody></table></div>
+<div class="tw"><table class="num tasks"><thead><tr><th scope="col">task</th><th scope="col">V0<small>改前</small></th><th scope="col">V1<small>改后</small></th></tr></thead><tbody>
+<tr><th scope="row">sp-06d7a41aadbd</th><td>0.814 / 0.661 / 0.724<small class="sub">平均 0.733，通过 1 / 3</small></td><td>0.736 / 0.711 / 0.736<small class="sub">平均 0.728，通过 0 / 3</small></td></tr>
+<tr><th scope="row">sp-226ef87d5ed0</th><td>0.360 / 0.582 / 0.428<small class="sub">平均 0.457，通过 0 / 3</small></td><td>0.319 / 0.263 / 0.488<small class="sub">平均 0.357，通过 0 / 3</small></td></tr>
+<tr><th scope="row">sp-4ee899d1f623</th><td>0.327 / 0.794 / 0.327<small class="sub">平均 0.483，通过 1 / 3</small></td><td>0.151 / 0.312 / 0.121<small class="sub">平均 0.195，通过 0 / 3</small></td></tr>
+<tr><th scope="row">sp-83895ba7e9e0</th><td>0.810 / 0.803 / 0.843<small class="sub">平均 0.819，通过 0 / 3</small></td><td>0.826 / 0.803 / 0.822<small class="sub">平均 0.817，通过 0 / 3</small></td></tr>
+<tr><th scope="row">sp-e726eb94bf88</th><td>0.921 / 0.879 / 0.921<small class="sub">平均 0.907，通过 0 / 3</small></td><td>0.921 / 0.921 / 0.988<small class="sub">平均 0.943，通过 1 / 3</small></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="terms">
+<h2>名词</h2>
+<dl class="terms">
+<dt>harness</dt><dd>AI agent 外面的那一层：给它看的说明书、它能用的工具、工具返回给它的文字。我们只改这一层，不改模型，不改引擎。</dd>
+<dt>task / trial</dt><dd>task 是一个做游戏的任务。同一个 task 重复跑几遍，每一遍叫一个 trial（trial 1、2、3）。</dd>
+<dt>held-out</dt><dd>专门留出来的 37 个 task。找问题时从来不看它们，只用来检查一次修改有没有在别的 task 上变差。</dd>
+<dt>batch</dt><dd>用来找问题的一小批 task。先在上面跑、读过程、找出 harness 的问题，再改。</dd>
+<dt>validator</dt><dd>评分工具。一个评分 AI 打开做完的游戏，按评分清单逐条检查，给出 0–1 的分数和“通过 / 不通过”。旧 validator 用到 12-22，新 validator 从 12-24 起用。</dd>
+<dt>token</dt><dd>模型读和写的文字量。“命中缓存”的输入便宜很多。</dd>
+<dt>计费点数</dt><dd>后端按 token 用量算出的收费单位。</dd>
+<dt>第一个成功脚本</dt><dd>从 trial 开始，到 agent 第一次成功运行一段脚本，过了多久。</dd>
+<dt>服务报错</dt><dd>过程中碰到过后端服务出错的 trial 的个数。表里这些 trial 都做完并评了分。</dd>
+</dl>
+</section>
+</main>
+</body>
+</html>
