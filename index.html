@@ -288,7 +288,7 @@ th,td{padding:8px 10px}
 <header class="top"><div class="top-in">
 <a class="brand" href="#overview">Harness RSI · 结果</a>
 <nav class="nav" aria-label="页面内导航"><a href="#overview">总览</a><a href="#heldout">Held-out</a><a href="#batches">自己的 batch</a><a href="#versions">版本</a><a href="#terms">名词</a></nav>
-<span class="stamp">更新于 12-27 9:14 PM（美东）</span>
+<span class="stamp">更新于 12-27 11:35 PM（美东）</span>
 <button id="theme" class="tbtn" type="button" aria-label="切换深色 / 浅色" title="切换深色 / 浅色"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
 </div></header>
 <main>
@@ -298,14 +298,14 @@ th,td{padding:8px 10px}
 <div class="hero-head">
 <div>
 <p class="eyebrow">最新测完的版本</p>
-<p class="big">V1<span class="pill wait">已测完 · 接受还是退回：待定</span></p>
+<p class="big">V1<span class="pill ok">已接受，之后的修改都以它为起点</span></p>
 <p class="lede">V0 + 5 处“工具返回给 agent 的文字说错了”的修正。一个修改要过两关才接受：在 held-out 上不变差，在自己的 batch 上也不变差。</p>
 </div>
 <dl class="meta">
 <div><dt>held-out 测试（美东）</dt><dd>12-25 4:57 PM – 12-26 3:05 AM</dd></div>
 <div><dt>batch 测试（美东）</dt><dd>12-25 4:58 PM – 12-25 8:56 PM</dd></div>
 <div><dt>代码</dt><dd><code>b20/fix-false-tool-text · 573c9ad9</code></dd></div>
-<div class="narrow"><dt>页面更新（美东）</dt><dd>12-27 9:14 PM</dd></div>
+<div class="narrow"><dt>页面更新（美东）</dt><dd>12-27 11:35 PM</dd></div>
 </dl>
 </div>
 <div class="gates">
@@ -436,7 +436,7 @@ th,td{padding:8px 10px}
 
 <section id="versions">
 <div class="sec-head"><h2>版本</h2><p class="sub">最新的在上面。每个版本是我们自己副本里的一个分支。</p></div>
-<ol class="tl"><li class="wait"><div class="tl-head"><h3>V1</h3><span class="pill wait">已测完 · 接受还是退回：待定</span><span class="tl-when">12-25 – 12-26 测</span></div><p class="tl-what">V0 + 5 处“工具返回给 agent 的文字说错了”的修正</p><ol class="tl-items"><li>查资源的子对象时，子对象自己的空 id 挡住了正确的 id</li><li>结果太大时的提示，把查场景物体能用的参数说错了</li><li>结果太大时给的摘要，字符串长度报成了转义后的长度</li><li>结果已经换成摘要了，还附着“整个脚本已在上下文里”的说明</li><li>一种计费报错把原因说错了</li></ol><div class="facts"><span class="fact"><i>held-out</i><b>0.904 → 0.931</b><span class="d good up"><span class="sr">升 </span>3.0%</span><span>通过 56 → 68 / 111</span></span><span class="fact"><i>自己的 batch · 5 个 task</i><b>0.680 → 0.608</b><span class="d bad down"><span class="sr">降 </span>10.6%</span><span>通过 2 → 1 / 15</span></span></div><code class="tl-code">b20/fix-false-tool-text · 573c9ad9</code></li><li class="drop"><div class="tl-head"><h3>11 处修正版</h3><span class="pill drop">已放弃</span><span class="tl-when">12-19 测 · 12-24 放弃</span></div><p class="tl-what">V0 + 9 处说明文字修正</p><p class="tl-note">只在最早的 3 个 task 上测过，没有在 held-out 上测过；那次用的是更早一版的评分工具，分数不再列在本页。</p><div class="facts"></div><code class="tl-code">b20/fix-docs-batch1 · f1d2f080</code></li><li class="ok"><div class="tl-head"><h3>V0</h3><span class="pill ok">已接受，之后的修改都以它为起点</span><span class="tl-when">12-24 接受 · 12-24 – 12-25 测</span></div><p class="tl-what">原版 + 2 处说明文字修正</p><ol class="tl-items"><li>说明书补一句“一个脚本调用另一个脚本时，只有第一个返回值能传回来”</li><li>读组件属性的报错补一句“值为空的属性不会出现在属性列表里”</li></ol><div class="facts"><span class="fact"><i>held-out</i><b>0.923 → 0.904</b><span class="d bad down"><span class="sr">降 </span>2.0%</span><span>通过 59 → 56 / 111</span></span></div><code class="tl-code">b20/fix-second-return-value · 6e959db5</code></li><li class="base"><div class="tl-head"><h3>原版</h3><span class="pill base">对照</span><span class="tl-when">起点 · 12-26 – 12-27 测</span></div><p class="tl-what">没有改动的 harness（固定下来的那个版本）。所有修改都从它开始。</p><div class="facts"><span class="fact"><i>held-out</i><b>0.923</b><span>通过 59 / 111</span></span></div><code class="tl-code">b20/baseline · 2bd6b5a0</code></li></ol>
+<ol class="tl"><li class="ok"><div class="tl-head"><h3>V1</h3><span class="pill ok">已接受，之后的修改都以它为起点</span><span class="tl-when">12-27 接受 · 12-25 – 12-26 测</span></div><p class="tl-what">V0 + 5 处“工具返回给 agent 的文字说错了”的修正</p><ol class="tl-items"><li>查资源的子对象时，子对象自己的空 id 挡住了正确的 id</li><li>结果太大时的提示，把查场景物体能用的参数说错了</li><li>结果太大时给的摘要，字符串长度报成了转义后的长度</li><li>结果已经换成摘要了，还附着“整个脚本已在上下文里”的说明</li><li>一种计费报错把原因说错了</li></ol><div class="facts"><span class="fact"><i>held-out</i><b>0.904 → 0.931</b><span class="d good up"><span class="sr">升 </span>3.0%</span><span>通过 56 → 68 / 111</span></span><span class="fact"><i>自己的 batch · 5 个 task</i><b>0.680 → 0.608</b><span class="d bad down"><span class="sr">降 </span>10.6%</span><span>通过 2 → 1 / 15</span></span></div><code class="tl-code">b20/fix-false-tool-text · 573c9ad9</code></li><li class="drop"><div class="tl-head"><h3>11 处修正版</h3><span class="pill drop">已放弃</span><span class="tl-when">12-19 测 · 12-24 放弃</span></div><p class="tl-what">V0 + 9 处说明文字修正</p><p class="tl-note">只在最早的 3 个 task 上测过，没有在 held-out 上测过；那次用的是更早一版的评分工具，分数不再列在本页。</p><div class="facts"></div><code class="tl-code">b20/fix-docs-batch1 · f1d2f080</code></li><li class="ok"><div class="tl-head"><h3>V0</h3><span class="pill ok">已接受（V1 的起点）</span><span class="tl-when">12-24 接受 · 12-24 – 12-25 测</span></div><p class="tl-what">原版 + 2 处说明文字修正</p><ol class="tl-items"><li>说明书补一句“一个脚本调用另一个脚本时，只有第一个返回值能传回来”</li><li>读组件属性的报错补一句“值为空的属性不会出现在属性列表里”</li></ol><div class="facts"><span class="fact"><i>held-out</i><b>0.923 → 0.904</b><span class="d bad down"><span class="sr">降 </span>2.0%</span><span>通过 59 → 56 / 111</span></span></div><code class="tl-code">b20/fix-second-return-value · 6e959db5</code></li><li class="base"><div class="tl-head"><h3>原版</h3><span class="pill base">对照</span><span class="tl-when">起点 · 12-26 – 12-27 测</span></div><p class="tl-what">没有改动的 harness（固定下来的那个版本）。所有修改都从它开始。</p><div class="facts"><span class="fact"><i>held-out</i><b>0.923</b><span>通过 59 / 111</span></span></div><code class="tl-code">b20/baseline · 2bd6b5a0</code></li></ol>
 </section>
 
 <section id="terms">
