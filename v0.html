@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>V0 · Harness RSI 结果</title>
+<script>try{var t=localStorage.getItem('rsi-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js')</script>
+<style>
+/* idea: a calm logbook. neutral canvas; blue marks data and links; green / red appear only on a change.
+   several pages share this sheet: home (held-out by version), one page per version, terms */
+:root{color-scheme:light;--plane:#f4f5f7;--surface:#fff;--sunk:#eff1f4;--ink:#14171a;--ink-2:#57606a;--ink-3:#868e98;
+--line:#e2e5e9;--grid:#eceef1;--axis:#c9ced4;--accent:#257de0;--accent-soft:#e6f0fc;--context:#8e96a0;
+--good:#0aac23;--good-ink:#006c10;--good-soft:#e2f4e5;--bad:#dc3c3d;--bad-ink:#b3261e;--bad-soft:#fce9e8;
+--wait-ink:#8a5a00;--wait-soft:#fbf0d6;--link:#1a66c2;--shadow:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.04);--r:12px;
+--sans:system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--plane:#0d0e10;--surface:#17191c;--sunk:#202328;--ink:#eceef0;--ink-2:#a3aab3;--ink-3:#767e88;--line:#2a2e34;--grid:#25282d;--axis:#444a52;--accent:#338ced;--accent-soft:#12294a;--context:#6b727b;--good:#0aac23;--good-ink:#53c556;--good-soft:#11301a;--bad:#eb6263;--bad-ink:#f29b9b;--bad-soft:#3b1b1c;--wait-ink:#e9be6a;--wait-soft:#3a2e14;--link:#6aaef5;--shadow:none}}
+:root[data-theme="dark"]{color-scheme:dark;--plane:#0d0e10;--surface:#17191c;--sunk:#202328;--ink:#eceef0;--ink-2:#a3aab3;--ink-3:#767e88;--line:#2a2e34;--grid:#25282d;--axis:#444a52;--accent:#338ced;--accent-soft:#12294a;--context:#6b727b;--good:#0aac23;--good-ink:#53c556;--good-soft:#11301a;--bad:#eb6263;--bad-ink:#f29b9b;--bad-soft:#3b1b1c;--wait-ink:#e9be6a;--wait-soft:#3a2e14;--link:#6aaef5;--shadow:none}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:68px}
+body{margin:0;background:var(--plane);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure{margin:0}
+ol,ul{padding:0;list-style:none}
+code{font-family:var(--mono);font-size:.9em}
+button{font:inherit}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--plane) 86%,transparent);
+-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);border-bottom:1px solid var(--line)}
+.top-in{max-width:1160px;margin:0 auto;padding:0 20px;min-height:52px;display:flex;align-items:center;gap:6px 22px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand::before{content:"";width:11px;height:11px;border-radius:3px;background:var(--accent)}
+.nav{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{padding:6px 10px;border-radius:7px;color:var(--ink-2);text-decoration:none;font-size:14px;white-space:nowrap}
+.nav a:hover,.nav a.on{color:var(--ink);background:var(--sunk)}
+.nav a.on{font-weight:600}
+.nav-l{flex:none;margin-left:10px;padding:0 6px 0 14px;border-left:1px solid var(--line);font-size:11.5px;font-weight:650;letter-spacing:.05em;color:var(--ink-3);white-space:nowrap}
+.nav .sep{flex:none;width:1px;height:16px;margin:0 10px;background:var(--line)}
+.stamp{margin-left:auto;font-size:12.5px;color:var(--ink-2);white-space:nowrap}
+.tbtn{flex:none;width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
+cursor:pointer;display:grid;place-items:center}
+.tbtn:hover{color:var(--ink)}
+
+main{max-width:1160px;margin:0 auto;padding:36px 20px 72px;display:flex;flex-direction:column;gap:56px}
+section{display:flex;flex-direction:column;gap:16px;min-width:0}
+.sec-head{display:flex;flex-direction:column;gap:4px}
+.sec-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.sec-row .seg{margin-left:auto}
+h1{font-size:28px;line-height:1.25;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.page-head{display:flex;flex-direction:column;gap:6px;margin-bottom:4px}
+h2{font-size:21px;line-height:1.3;font-weight:700;text-wrap:balance}
+.h3{font-size:16px;font-weight:650}
+.sub{font-size:13.5px;color:var(--ink-2);max-width:60em}
+.sub a{color:var(--link);text-underline-offset:2px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);min-width:0}
+
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 11px;border-radius:999px;font-size:12.5px;font-weight:600;line-height:1.5;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.ok{background:var(--good-soft);color:var(--good-ink)}
+.pill.wait{background:var(--wait-soft);color:var(--wait-ink)}
+.pill.drop{background:var(--bad-soft);color:var(--bad-ink)}
+.pill.base{background:var(--sunk);color:var(--ink-2)}
+.d{position:relative;display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border-radius:999px;font-size:12px;font-weight:600;line-height:1.5;
+font-variant-numeric:tabular-nums;white-space:nowrap}
+.d.good{background:var(--good-soft);color:var(--good-ink)}
+.d.bad{background:var(--bad-soft);color:var(--bad-ink)}
+.d.flat{background:var(--sunk);color:var(--ink-2)}
+.d.up::before,.d.down::before{content:"";border:4px solid transparent}
+.d.up::before{border-top:0;border-bottom:6px solid currentColor}
+.d.down::before{border-bottom:0;border-top:6px solid currentColor}
+
+.hero{gap:22px}
+.hero-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 48px}
+.eyebrow{font-size:12.5px;font-weight:600;color:var(--ink-2);letter-spacing:.06em}
+.big{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;font-size:54px;line-height:1.05;font-weight:700;letter-spacing:-.02em;margin-top:2px}
+.big .pill{font-size:13.5px;letter-spacing:0}
+.lede{color:var(--ink-2);font-size:15px;margin-top:10px;max-width:44em}
+.changed{display:flex;flex-direction:column;gap:8px}
+.meta{display:flex;flex-wrap:wrap;gap:10px 32px;font-size:13px}
+.meta dt{color:var(--ink-3);font-size:12px}
+.meta dd{font-variant-numeric:tabular-nums}
+.meta .narrow{display:none}
+.gates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.gate{display:flex;flex-direction:column}.gate>.stats{flex:1}
+.gate>header{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:14px 18px 12px}
+.gate h3{font-size:15px;font-weight:650}
+.cap{font-size:12.5px;color:var(--ink-2)}
+.vs{margin-left:auto;font-size:12.5px;color:var(--ink-2);white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line);
+border-radius:0 0 var(--r) var(--r);overflow:hidden}
+.stat{background:var(--surface);padding:14px 16px 16px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.stat .k{font-size:12.5px;color:var(--ink-2);white-space:nowrap}
+.stat .v{font-size:28px;line-height:1.15;font-weight:650;letter-spacing:-.01em;white-space:nowrap}
+.stat .v small{font-size:14px;font-weight:500;color:var(--ink-2);letter-spacing:0}
+.stat .c{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:12.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+
+.fig{padding:16px 18px 18px;display:flex;flex-direction:column;gap:14px}
+.fig-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.fig-head h3,.fig-head h4{font-size:15px;font-weight:650}
+.fig-head .seg{align-self:center}
+.legend{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--ink-2)}
+.key{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.key::before{content:"";flex:none;width:16px;height:2px;border-radius:1px;background:var(--context)}
+.key.now::before{background:var(--accent)}
+.key.dot::before{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.key.dot.hollow::before{background:var(--surface);border:2px solid var(--accent)}
+.key.dot.gone::before{background:var(--context)}
+.key.bar::before{width:2px;height:13px;background:var(--ink)}
+.count{display:inline-flex;gap:6px}
+.chart{padding:20px 16px 30px 52px}
+.plot{position:relative;height:230px}
+.lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lines .grid{stroke:var(--grid);stroke-width:1;vector-effect:non-scaling-stroke}
+.lines polyline{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.plot .pt{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--surface)}
+.plot .pt::after{content:"";position:absolute;inset:-9px;border-radius:50%}
+.plot .pt:hover{box-shadow:0 0 0 2px var(--surface),0 0 0 5px var(--accent-soft)}
+.lab{position:absolute;transform:translate(-50%,-100%);margin-top:-9px;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;
+  text-shadow:0 0 2px var(--surface),0 0 2px var(--surface),0 0 3px var(--surface),0 0 3px var(--surface)}
+.lab.below{transform:translate(-50%,0);margin-top:9px}
+.yt{position:absolute;left:-52px;width:44px;text-align:right;transform:translateY(-50%);font-size:11.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.xt{position:absolute;top:100%;margin-top:9px;transform:translateX(-50%);font-size:12.5px;color:var(--ink-2);white-space:nowrap}
+.mx-pick{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 18px;align-items:center;padding:12px 14px;border-radius:10px;background:var(--sunk)}
+.mx-gl{font-size:11.5px;font-weight:650;letter-spacing:.05em;color:var(--ink-2);white-space:nowrap}
+.mx-opts{display:flex;flex-wrap:wrap;gap:6px}
+.mx-b{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);padding:3px 12px;border-radius:999px;font-size:13px;line-height:1.5;cursor:pointer;white-space:nowrap}
+.mx-b:hover{color:var(--ink);border-color:var(--axis)}
+.mx-b[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--ink);font-weight:600}
+.mx-sel{display:none}
+.mx-sel select{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font:inherit}
+html:not(.js) .mx-pick{display:none}
+.js .mx-view:not(.on){display:none}
+.mx-view{display:flex;flex-direction:column;gap:2px}
+.mx-view+.mx-view{margin-top:20px}
+.js .mx-view+.mx-view{margin-top:0}
+.mx-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+.mx-title h4{font-size:17px;font-weight:650}
+.mx-body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:8px 28px;align-items:center}
+.mx-read{display:flex;flex-direction:column}
+.mx-read li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:3px 12px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line)}
+.mx-read li:first-child{border-top:0}
+.mx-read .who{font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.mx-read li.now .who{color:var(--ink)}
+.mx-read .val{font-size:22px;line-height:1.2;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.mx-read .cmp,.mx-read small{grid-column:2}
+.mx-read .cmp{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2)}
+.mx-read .cmp i{font-style:normal}
+.mx-read small{font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+
+.tl-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 32px;counter-reset:i;font-size:13.5px;color:var(--ink-2);max-width:980px}
+.tl-items li{counter-increment:i;display:flex;gap:8px}
+.tl-items li::before{content:counter(i);flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--sunk);
+color:var(--ink-2);font-size:11px;font-weight:600;display:grid;place-items:center}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.fact{display:inline-flex;flex-wrap:wrap;align-items:center;gap:3px 9px;padding:6px 12px;border-radius:9px;background:var(--surface);
+border:1px solid var(--line);font-size:13px;font-variant-numeric:tabular-nums}
+.fact>i{font-style:normal;color:var(--ink-2);font-size:12.5px}
+.fact>b{font-weight:650}
+.fact>span:not(.d){color:var(--ink-2)}
+.fact.todo{border-style:dashed;background:none}
+.fact.todo>b{color:var(--ink-3);font-weight:500}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.vcard{display:flex;flex-direction:column;gap:12px;padding:16px 18px 14px;color:inherit;text-decoration:none}
+a.vcard{transition:border-color .15s,box-shadow .15s}
+a.vcard:hover{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.vc-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.vc-name{font-size:22px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+.vc-what{font-size:13.5px;color:var(--ink-2);min-height:3.1em}
+.vc-nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.vc-nums>span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.vc-nums i{font-style:normal;font-size:12px;color:var(--ink-2)}
+.vc-nums b{font-size:24px;line-height:1.15;font-weight:650;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.vc-nums b small{font-size:13px;font-weight:500;color:var(--ink-2);letter-spacing:0}
+.vc-cmp{display:flex;flex-wrap:wrap;align-items:center;gap:3px 7px;min-height:21px;font-size:12px;color:var(--ink-2)}
+.vc-when{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.vc-go{margin-top:auto;display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--link)}
+.vc-go i{font-style:normal;transition:transform .15s}
+a.vcard:hover .vc-go i{transform:translateX(3px)}
+.vc-go.none{font-weight:400;color:var(--ink-3)}
+.pager{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding-top:24px;border-top:1px solid var(--line)}
+.pager a{justify-self:center;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:600;white-space:nowrap}
+.pager a:hover{border-color:var(--accent)}
+.pager a:first-child{justify-self:start}.pager a:last-child{justify-self:end}
+.pager small{font-size:12px;font-weight:400;color:var(--ink-2)}
+.pager i{font-style:normal;color:var(--ink-2)}
+
+.seg{display:inline-flex;padding:2px;border-radius:9px;background:var(--sunk);border:1px solid var(--line)}
+.seg button{border:0;background:none;padding:4px 12px;border-radius:7px;font-size:13px;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:var(--shadow)}
+html:not(.js) .seg{display:none}
+
+.tid{font-family:var(--mono);font-size:12.5px;color:var(--ink-2);white-space:nowrap}
+.track{position:relative;display:block;height:100%;margin:0 7px;border-right:1px solid var(--grid);
+background:linear-gradient(to right,var(--grid) 1px,transparent 1px) 0 0/calc(100% / var(--n)) 100%}
+.track.ax{background:none;border:0;font-size:11.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.track.ax span{position:absolute;bottom:0;transform:translateX(-50%)}
+.dv{text-align:right;font-size:11.5px;color:var(--ink-2)}
+.ps{font-size:12.5px;color:var(--ink-2);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.db{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}
+.db-row,.db-axis{display:grid;grid-template-columns:34px minmax(0,1fr) 72px 46px;gap:0 12px;align-items:center;height:26px;border-radius:6px;padding:0 6px}
+.db-axis{height:30px;font-size:11.5px;color:var(--ink-2)}
+.db-axis .tid{font-family:var(--sans);font-size:11.5px}
+.db-row:hover,.db-row:focus-visible{background:var(--sunk)}
+.db .link{position:absolute;top:50%;height:2px;margin-top:-1px;background:var(--axis)}
+.db .pt{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--surface)}
+.db .pt.hollow{background:var(--surface);border:2px solid var(--accent);box-shadow:none}
+
+.strip{display:flex;flex-direction:column}
+.st-head,.st-task{display:grid;grid-template-columns:128px minmax(0,1fr);gap:0 14px;align-items:center}
+.st-task{padding:9px 0;border-top:1px solid var(--line)}
+.st-head{padding-bottom:6px;font-size:11.5px;color:var(--ink-2)}
+.st-head .tid{font-family:var(--sans);font-size:11.5px}
+.lane{display:grid;grid-template-columns:78px minmax(0,1fr) 46px 72px 40px;gap:0 12px;align-items:center;height:26px;border-radius:6px;padding:0 6px}
+.st-task .lane:hover,.st-task .lane:focus-visible{background:var(--sunk)}
+.lane .who{font-size:12.5px;color:var(--ink-2);white-space:nowrap}
+.lane .avg{font-size:13px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.st-head .avg{font-size:11.5px;font-weight:400}
+.strip .pt{position:absolute;top:calc(50% + var(--o,0px));width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 1.5px var(--surface)}
+.strip .pt.hollow{background:var(--surface);border:2px solid var(--accent);box-shadow:none}
+.strip .pt.gone{background:var(--context)}
+.strip .mean{position:absolute;top:2px;bottom:2px;width:2px;margin-left:-1px;border-radius:1px;background:var(--ink)}
+
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px}
+th,td{padding:8px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;background:var(--surface)}
+tbody tr:last-child>*{border-bottom:0}
+thead th{font-size:12.5px;font-weight:500;color:var(--ink-2);vertical-align:bottom}
+thead th b{display:block;font-size:14px;font-weight:650;color:var(--ink)}
+thead th small{display:block;font-size:11.5px;color:var(--ink-3);font-weight:400;line-height:1.45}
+table.num thead th small{white-space:normal}
+.nb{white-space:nowrap}
+tr.grp th{font-size:11.5px;font-weight:600;letter-spacing:.05em;color:var(--ink-2);border-bottom:0;padding-bottom:0;text-align:center}
+tbody th{font-weight:400}
+table.num{min-width:640px}
+.tw.few{max-width:820px}
+.tw.few table.num{min-width:0}
+table.num td,table.num thead tr:not(.grp) th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.num tbody th,table.num thead th:first-child{position:sticky;left:0;z-index:1;min-width:10.5em}
+table.num tbody tr:not(.sec):hover>*{background:var(--sunk)}
+tr.sec th{background:var(--sunk);font-size:11.5px;font-weight:650;letter-spacing:.06em;color:var(--ink-2);padding:6px 14px}
+.edge{border-left:1px solid var(--axis)}
+.slot{display:inline-block;width:68px;margin-left:8px;text-align:left}
+.of{display:inline-block;min-width:3.6em;margin-left:10px;color:var(--ink-3);font-size:12px}
+table.slim{min-width:480px}
+table.slim tbody th,table.slim thead th:first-child{min-width:0;width:1%;white-space:nowrap}
+table.wide td{white-space:normal}
+table.wide .of{display:block;margin:0}
+.note{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:12.5px;color:var(--ink-2)}
+details.more{border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+details.more>summary{cursor:pointer;padding:10px 14px;font-size:13.5px;font-weight:600;color:var(--ink-2);list-style:none;display:flex;align-items:center;gap:9px}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"";border:5px solid transparent;border-right:0;border-left:6px solid currentColor;transition:transform .15s}
+details.more[open]>summary::before{transform:rotate(90deg)}
+details.more>.tw{border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none}
+details.more>.tw:last-child{border-radius:0 0 var(--r) var(--r)}
+details.more>.note{padding:10px 14px;border-top:1px solid var(--line)}
+details.more>.fig{border-top:1px solid var(--line)}
+details.more>summary{flex-wrap:wrap}
+details.more>summary .count{margin-left:auto;font-weight:400}
+
+.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 48px;font-size:13.5px}
+.terms div{display:flex;flex-direction:column;gap:2px}
+.terms dt{font-weight:650}
+.terms dd{color:var(--ink-2)}
+.foot{max-width:1160px;margin:0 auto;padding:0 20px 48px;font-size:12.5px;color:var(--ink-3)}
+.tip{position:fixed;z-index:50;left:0;top:0;max-width:min(360px,calc(100vw - 16px));padding:8px 11px;border-radius:8px;background:var(--ink);color:var(--plane);
+font-size:12.5px;line-height:1.55;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.18);font-variant-numeric:tabular-nums}
+.tip .t0{font-weight:650;margin-bottom:2px}
+
+@media (max-width:1080px){.gates{grid-template-columns:1fr}}
+@media (max-width:900px){.mx-body{grid-template-columns:1fr}.db{grid-template-columns:1fr}.db-col+.db-col .db-axis{display:none}}
+@media (max-width:760px){
+main{padding:24px 14px 56px;gap:48px}
+.top-in{padding:8px 14px 0;flex-wrap:wrap}
+.nav{order:3;width:100%;margin:0 -6px;padding-bottom:6px}
+.stamp{display:none}
+.tbtn{margin-left:auto}
+.meta .narrow{display:block}
+.big{font-size:44px}
+.tl-items,.terms{grid-template-columns:1fr}
+.pager{grid-template-columns:1fr;justify-items:stretch}
+.pager a,.pager a:first-child,.pager a:last-child{justify-self:stretch;justify-content:center}
+.pager span{display:none}
+.st-head,.st-task{grid-template-columns:1fr;gap:4px}
+.st-head .tid{display:none}
+.lane{grid-template-columns:minmax(0,1fr) 46px 68px 40px;grid-template-areas:"who avg dv ps" "track track track track";gap:2px 8px;height:auto;padding:4px 2px}
+.lane .who{grid-area:who}.lane .avg{grid-area:avg}.lane .dv{grid-area:dv}.lane .ps{grid-area:ps}
+.lane .track{grid-area:track;height:22px}
+.st-head .lane .track{height:16px}
+table.num{min-width:0}
+table.num tbody th,table.num thead th:first-child{min-width:8.5em;max-width:10em}
+th,td{padding:8px 10px}
+.slot{width:64px;margin-left:6px}
+.fig{padding:14px 12px 16px}
+.foot{padding:0 14px 40px}
+.mx-pick{display:none}
+.js .mx-sel{display:block}
+}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.db-row,.db-axis{grid-template-columns:30px minmax(0,1fr) 68px 42px;gap:0 8px;padding:0 2px}
+.chart{padding:20px 8px 30px 46px}.yt{left:-46px;width:40px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+<a class="brand" href="index.html">Harness RSI · 结果</a>
+<nav class="nav" aria-label="页面"><a href="index.html">Held-out 总览</a><span class="nav-l">版本</span><a href="v0.html" class="on" aria-current="page">V0</a><a href="v1.html">V1</a><span class="sep" aria-hidden="true"></span><a href="terms.html">名词</a></nav>
+<span class="stamp">更新于 12-28 12:35 PM（美东）</span>
+<button id="theme" class="tbtn" type="button" aria-label="切换深色 / 浅色" title="切换深色 / 浅色"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
+</div></header>
+<main>
+<section class="hero"><div class="hero-head"><div><p class="eyebrow">版本</p><h1 class="big">V0<span class="pill ok">已接受（V1 的起点）</span></h1><p class="lede">原版 + 2 处说明文字修正</p></div><dl class="meta"><div><dt>接受日期</dt><dd>12-24</dd></div><div><dt>held-out 测试（美东）</dt><dd>12-24 11:23 PM – 12-25 11:56 PM</dd></div><div><dt>batch 1 测试（美东）</dt><dd>12-25 8:48 AM – 12-25 1:47 PM</dd></div><div><dt>代码</dt><dd><code>b20/fix-second-return-value · 6e959db5</code></dd></div></dl></div><div class="changed"><p class="eyebrow">改了什么</p><ol class="tl-items"><li>说明书补一句“一个脚本调用另一个脚本时，只有第一个返回值能传回来”</li><li>读组件属性的报错补一句“值为空的属性不会出现在属性列表里”</li></ol></div></section><section id="bat01"><div class="sec-head"><h2>V0 在 batch 1 上</h2><p class="sub">5 个 task × 3 个 trial = 15 个 trial。V1 的 5 处修正，就是读这次运行的过程找出来的。原版没有在这批 task 上跑过，所以这里没有改前的数字。</p></div><article class="card gate"><header><h3>关键数字</h3><span class="cap">5 个 task · 15 个 trial</span><span class="vs">V0</span></header><div class="stats"><div class="stat"><span class="k">评分（0–1）</span><span class="v">0.680</span></div><div class="stat"><span class="k">通过的 trial</span><span class="v">2<small> / 15</small></span></div><div class="stat"><span class="k">token 合计 / trial</span><span class="v">4.54M</span></div><div class="stat"><span class="k">整局用时 / trial</span><span class="v">15.1<small> 分钟</small></span></div></div></article><figure class="card fig"><div class="fig-head"><h3>每个 trial 的评分</h3><span class="cap">一个点是一个 trial，横轴是评分 0–1</span><div class="legend"><span class="key dot">V0</span><span class="key bar">这一行的平均</span></div></div><div class="strip"><div class="st-head" aria-hidden="true"><span class="tid">task</span><div class="lane"><span class="who"></span><span class="track ax"><span style="left:0%">0.0</span><span style="left:20%">0.2</span><span style="left:40%">0.4</span><span style="left:60%">0.6</span><span style="left:80%">0.8</span><span style="left:100%">1.0</span></span><span class="avg">平均</span><span class="dv"></span><span class="ps">通过</span></div></div><div class="st-task"><code class="tid">sp-06d7a41aadbd</code><div class="lanes"><div class="lane" tabindex="0" data-tip="sp-06d7a41aadbd · V0|trial 1：0.814|trial 2：0.661|trial 3：0.724|平均 0.733，通过 1 / 3"><span class="who">V0</span><span class="track" style="--n:5"><i class="pt " style="left:81.35%;--o:-5px"></i><i class="pt " style="left:66.09%;--o:0px"></i><i class="pt " style="left:72.44%;--o:5px"></i><i class="mean" style="left:73.29%"></i></span><span class="avg">0.733</span><span class="dv"></span><span class="ps">1 / 3</span></div></div></div><div class="st-task"><code class="tid">sp-226ef87d5ed0</code><div class="lanes"><div class="lane" tabindex="0" data-tip="sp-226ef87d5ed0 · V0|trial 1：0.360|trial 2：0.582|trial 3：0.428|平均 0.457，通过 0 / 3"><span class="who">V0</span><span class="track" style="--n:5"><i class="pt " style="left:36.00%;--o:-5px"></i><i class="pt " style="left:58.20%;--o:0px"></i><i class="pt " style="left:42.83%;--o:5px"></i><i class="mean" style="left:45.68%"></i></span><span class="avg">0.457</span><span class="dv"></span><span class="ps">0 / 3</span></div></div></div><div class="st-task"><code class="tid">sp-4ee899d1f623</code><div class="lanes"><div class="lane" tabindex="0" data-tip="sp-4ee899d1f623 · V0|trial 1：0.327|trial 2：0.794|trial 3：0.327|平均 0.483，通过 1 / 3"><span class="who">V0</span><span class="track" style="--n:5"><i class="pt " style="left:32.68%;--o:-5px"></i><i class="pt " style="left:79.44%;--o:0px"></i><i class="pt " style="left:32.68%;--o:5px"></i><i class="mean" style="left:48.27%"></i></span><span class="avg">0.483</span><span class="dv"></span><span class="ps">1 / 3</span></div></div></div><div class="st-task"><code class="tid">sp-83895ba7e9e0</code><div class="lanes"><div class="lane" tabindex="0" data-tip="sp-83895ba7e9e0 · V0|trial 1：0.810|trial 2：0.803|trial 3：0.843|平均 0.819，通过 0 / 3"><span class="who">V0</span><span class="track" style="--n:5"><i class="pt " style="left:81.02%;--o:-5px"></i><i class="pt " style="left:80.26%;--o:0px"></i><i class="pt " style="left:84.29%;--o:5px"></i><i class="mean" style="left:81.86%"></i></span><span class="avg">0.819</span><span class="dv"></span><span class="ps">0 / 3</span></div></div></div><div class="st-task"><code class="tid">sp-e726eb94bf88</code><div class="lanes"><div class="lane" tabindex="0" data-tip="sp-e726eb94bf88 · V0|trial 1：0.921|trial 2：0.879|trial 3：0.921|平均 0.907，通过 0 / 3"><span class="who">V0</span><span class="track" style="--n:5"><i class="pt " style="left:92.08%;--o:-5px"></i><i class="pt " style="left:87.92%;--o:0px"></i><i class="pt " style="left:92.08%;--o:5px"></i><i class="mean" style="left:90.69%"></i></span><span class="avg">0.907</span><span class="dv"></span><span class="ps">0 / 3</span></div></div></div></div></figure><div class="sec-head"><h3 class="h3">全部指标</h3><p class="sub">除了数 trial 个数的那几行，数字都是每个 trial 的平均。</p></div><div class="tw few"><table class="num"><thead><tr><th scope="col">每个 trial 的平均</th><th scope="col"><b>V0</b><small><span class="nb">12-25 8:48 AM</span> <span class="nb">– 12-25 1:47 PM</span></small></th></tr></thead><tbody>
+<tr class="sec"><th colspan="2" scope="rowgroup">质量</th></tr>
+<tr><th scope="row">评分 AI 打的分（0–1）</th><td>0.680</td></tr>
+<tr><th scope="row">通过的 trial（通过 / 评了分）</th><td>2 / 15</td></tr>
+<tr class="sec"><th colspan="2" scope="rowgroup">Token 与费用</th></tr>
+<tr><th scope="row">输入 token，没命中缓存</th><td>121,606</td></tr>
+<tr><th scope="row">输入 token，命中缓存</th><td>4,384,064</td></tr>
+<tr><th scope="row">写入缓存的 token</th><td>0</td></tr>
+<tr><th scope="row">输出 token</th><td>33,633</td></tr>
+<tr><th scope="row">token 合计</th><td>4,539,303</td></tr>
+<tr><th scope="row">缓存命中率 %</th><td>97.3</td></tr>
+<tr><th scope="row">计费点数</th><td>210.1</td></tr>
+<tr class="sec"><th colspan="2" scope="rowgroup">时间</th></tr>
+<tr><th scope="row">等到第一个 token 的时间，秒</th><td>4.7</td></tr>
+<tr><th scope="row">模型用时，分钟</th><td>6.0</td></tr>
+<tr><th scope="row">整局用时，分钟</th><td>15.1</td></tr>
+<tr><th scope="row">第一个成功脚本的用时，分钟</th><td>2.1</td></tr>
+<tr class="sec"><th colspan="2" scope="rowgroup">调用</th></tr>
+<tr><th scope="row">模型调用次数</th><td>39.3</td></tr>
+<tr><th scope="row">工具调用次数</th><td>44.4</td></tr>
+<tr><th scope="row">工具报错次数</th><td>0.87</td></tr>
+<tr><th scope="row">参数格式不合规次数</th><td>0.13</td></tr>
+<tr><th scope="row">查文档次数</th><td>18.7</td></tr>
+<tr class="sec"><th colspan="2" scope="rowgroup">出过状况的 trial 数</th></tr>
+<tr><th scope="row">没启动</th><td>0</td></tr>
+<tr><th scope="row">超时</th><td>0</td></tr>
+<tr><th scope="row">服务报错</th><td>1</td></tr>
+<tr><th scope="row">引擎中止</th><td>0</td></tr>
+</tbody></table></div><details class="more"><summary>表格：每个 trial 的评分</summary><div class="tw"><table class="num slim wide"><thead><tr><th scope="col">task</th><th scope="col"><b>V0</b></th></tr></thead><tbody>
+<tr><th scope="row"><code>sp-06d7a41aadbd</code></th><td>0.814 / 0.661 / 0.724<span class="of">平均 0.733 · 通过 1 / 3</span></td></tr>
+<tr><th scope="row"><code>sp-226ef87d5ed0</code></th><td>0.360 / 0.582 / 0.428<span class="of">平均 0.457 · 通过 0 / 3</span></td></tr>
+<tr><th scope="row"><code>sp-4ee899d1f623</code></th><td>0.327 / 0.794 / 0.327<span class="of">平均 0.483 · 通过 1 / 3</span></td></tr>
+<tr><th scope="row"><code>sp-83895ba7e9e0</code></th><td>0.810 / 0.803 / 0.843<span class="of">平均 0.819 · 通过 0 / 3</span></td></tr>
+<tr><th scope="row"><code>sp-e726eb94bf88</code></th><td>0.921 / 0.879 / 0.921<span class="of">平均 0.907 · 通过 0 / 3</span></td></tr>
+</tbody></table></div></details></section><section id="heldout"><div class="sec-head"><h2>另一关：Held-out</h2><p class="sub">一个修改要过两关才接受：在自己的 batch 上不变差，在 held-out 上也不变差。各版本的全部 held-out 指标在 <a href="index.html">Held-out 总览</a>。</p></div><div class="facts"><span class="fact"><i>held-out · 原版 → V0</i><b>评分 0.923 → 0.904</b><span class="d bad down"><span class="sr">降 </span>2.0%</span><span>通过 59 → 56 / 111</span></span></div><details class="more"><summary>图：held-out 每个 task 的评分，原版 → V0<span class="count"><span class="d good up">15 个升</span><span class="d bad down">22 个降</span></span></summary><div class="fig"><div class="fig-head"><span class="cap">37 个 task，每个是 3 个 trial 的平均</span><div class="legend"><span class="key dot hollow">原版</span><span class="key dot">V0</span></div><div class="seg" role="group" aria-label="排序"><button type="button" data-sort="delta" data-box="db-heldout" aria-pressed="true">按变化</button><button type="button" data-sort="id" data-box="db-heldout" aria-pressed="false">按 task 编号</button></div></div><div class="db" id="db-heldout"><div class="db-col"><div class="db-axis" aria-hidden="true"><span class="tid">task</span><span class="track ax"><span style="left:0.00%">0.6</span><span style="left:25.00%">0.7</span><span style="left:50.00%">0.8</span><span style="left:75.00%">0.9</span><span style="left:100.00%">1.0</span></span><span class="dv">变化</span><span class="ps">通过</span></div><div class="db-row" tabindex="0" data-ord="10" data-delta="9.1460" data-tip="task 414|原版：平均 0.885，通过 1 / 3（trial 0.985 / 0.798 / 0.873）|V0：平均 0.966，通过 3 / 3（trial 0.978 / 0.960 / 0.960）"><code class="tid">414</code><span class="track" style="--n:4"><i class="link" style="left:71.32%;width:20.24%"></i><i class="pt hollow" style="left:71.32%"></i><i class="pt" style="left:91.56%"></i></span><span class="dv"><span class="d good up"><span class="sr">升 </span>9.1%</span></span><span class="ps">1 → 3</span></div><div class="db-row" tabindex="0" data-ord="27" data-delta="7.6337" data-tip="task 499|原版：平均 0.896，通过 0 / 3（trial 0.954 / 0.820 / 0.916）|V0：平均 0.965，通过 2 / 3（trial 0.916 / 1.000 / 0.979）"><code class="tid">499</code><span class="track" style="--n:4"><i class="link" style="left:74.12%;width:17.11%"></i><i class="pt hollow" style="left:74.12%"></i><i class="pt" style="left:91.22%"></i></span><span class="dv"><span class="d good up"><span class="sr">升 </span>7.6%</span></span><span class="ps">0 → 2</span></div><div class="db-row" tabindex="0" data-ord="1" data-delta="7.2087" data-tip="task 090|原版：平均 0.864，通过 0 / 3（trial 0.738 / 0.927 / 0.927）|V0：平均 0.927，通过 0 / 3（trial 0.943 / 0.903 / 0.933）"><code class="tid">090</code><span class="track" style="--n:4"><i class="link" style="left:66.06%;width:15.58%"></i><i class="pt hollow" style="left:66.06%"></i><i class="pt" style="left:81.63%"></i></span><span class="dv"><span class="d good up"><span class="sr">升 </span>7.2%</span></span><span class="ps">0 → 0</span></div><div class="db-row" tabindex="0" data-ord="35" data-delta="7.1562" data-tip="task 713|原版：平均 0.820，通过 0 / 3（trial 0.917 / 0.748 / 0.794）|V0：平均 0.878，通过 0 / 3（trial 0.929 / 0.762 / 0.944）"><code class="tid">713</code><span class="track" style="--n:4"><i class="link" style="left:54.95%;width:14.67%"></i><i class="pt hollow" style="left:54.95%"></i><i class="pt" style="left:69.62%"></i></span><span class="dv"><span class="d good up"><span class="sr">升 </span>7.2%</span></span><span class="ps">0 → 0</span></div><div class="db-row" tabindex="0" data-ord="20" data-delta="5.2410" data-tip="task 447|原版：平均 0.950，通过 3 / 3（trial 0.895 / 0.969 / 0.987）|V0：平均 1.000，通过 3 / 3（trial 1.000 / 1.000 / 1.000）"><code class="tid">447</code><span class="track" style="--n:4"><i class="link" style="left:87.55%;width:12.45%"></i><i class="pt hollow" style="left:87.55%"></i><i class="pt" style="left:100.00%"></i></span><span class="dv"><span class="d good up"><span class="sr">升 </span>5.2%</span></span><span class="ps">3 → 3</span></div><div class="db-row" tabindex="0" data-ord="23" data-delta="3.9551" data-tip="task 495|原版：平均 0.908，通过 0 / 3（trial 0.908 / 0.908 / 0.908）|V0：平均 0.944，通过 1 / 3（trial 0.939 / 0.892 / 1.000）"><code class="tid">495</code><span class="track" style="--n:4"><i class="link" style="left:76.92%;width:8.98%"></i><i class="pt hollow" style="left:76.92%"></i><i class="pt" style="left:85.90%"></i></span><span class="dv"><span class="d good up"><span class="sr">升 </span>4.0%</span></span><span class="ps">0 → 1</span></div><div class="db-row" tabindex="0" data-ord="21" data-delta="3.7281" data-tip="task 448|原版：平均 0.909，通过 2 / 3（trial 0.963 / 0.967 / 0.798）|V0：平均 0.943，通过 3 / 3（trial 0.976 / 0.922 / 0.931）"><code class="tid">448</code><span class="track" style="--n:4"><i class="link" style="left:77.33%;width:8.48%"></i><i class="pt hollow" style="left:77.33%"></i><i class="pt" style="left:85.80%"></i></span><span class="dv"><span class="d good up"><span class="sr">升 </span>3.7%</span></span><span class="ps">2 → 3</span></div><div class="db-row" tabindex="0" data-ord="13" data-delta="2.7380" data-tip="task 429|原版：平均 0.945，通过 3 / 3（trial 0.956 / 0.935 / 0.943）|V0：平均 0.971，通过 3 / 3（trial 1.000 / 0.956 / 0.956）"><code class="tid">429</code><span class="track" style="--n:4"><i class="link" style="left:86.18%;width:6.47%"></i><i class="pt hollow" style="left:86.18%"></i><i class="pt" style="left:92.65%"></i></span><span class="dv"><span class="d good up"><span class="sr">升 </span>2.7%</span></span><span class="ps">3 → 3</span></div><div class="db-row" tabindex="0" data-ord="7" data-delta="2.4373" data-tip="task 406|原版：平均 0.907，通过 3 / 3（trial 0.893 / 0.907 / 0.920）|V0：平均 0.929，通过 3 / 3（trial 0.907 / 0.987 / 0.893）"><code class="tid">406</code><span class="track" style="--n:4"><i class="link" style="left:76.68%;width:5.53%"></i><i class="pt hollow" style="left:76.68%"></i><i class="pt" style="left:82.21%"></i></span><span class="dv"><span class="d good up"><span class="sr">升 </span>2.4%</span></span><span class="ps">3 → 3</span></div><div class="db-row" tabindex="0" data-ord="2" data-delta="2.2487" data-tip="task 091|原版：平均 0.969，通过 2 / 3（trial 0.987 / 0.938 / 0.983）|V0：平均 0.991，通过 3 / 3（trial 0.993 / 0.994 / 0.987）"><code class="tid">091</code><span class="track" style="--n:4"><i class="link" style="left:92.36%;width:5.45%"></i><i class="pt hollow" style="left:92.36%"></i><i class="pt" style="left:97.81%"></i></span><span class="dv"><span class="d good up"><span class="sr">升 </span>2.2%</span></span><span class="ps">2 → 3</span></div><div class="db-row" tabindex="0" data-ord="4" data-delta="1.3627" data-tip="task 403|原版：平均 0.908，通过 2 / 3（trial 0.837 / 0.956 / 0.930）|V0：平均 0.920，通过 2 / 3（trial 0.952 / 0.878 / 0.930）"><code class="tid">403</code><span class="track" style="--n:4"><i class="link" style="left:76.88%;width:3.09%"></i><i class="pt hollow" style="left:76.88%"></i><i class="pt" style="left:79.98%"></i></span><span class="dv"><span class="d good up"><span class="sr">升 </span>1.4%</span></span><span class="ps">2 → 2</span></div><div class="db-row" tabindex="0" data-ord="16" data-delta="1.0375" data-tip="task 443|原版：平均 0.986，通过 2 / 3（trial 0.959 / 1.000 / 1.000）|V0：平均 0.997，通过 3 / 3（trial 1.000 / 1.000 / 0.990）"><code class="tid">443</code><span class="track" style="--n:4"><i class="link" style="left:96.58%;width:2.56%"></i><i class="pt hollow" style="left:96.58%"></i><i class="pt" style="left:99.14%"></i></span><span class="dv"><span class="d good up"><span class="sr">升 </span>1.0%</span></span><span class="ps">2 → 3</span></div><div class="db-row" tabindex="0" data-ord="17" data-delta="0.5499" data-tip="task 444|原版：平均 0.952，通过 2 / 3（trial 0.987 / 0.977 / 0.892）|V0：平均 0.957，通过 2 / 3（trial 0.977 / 0.982 / 0.912）"><code class="tid">444</code><span class="track" style="--n:4"><i class="link" style="left:87.93%;width:1.31%"></i><i class="pt hollow" style="left:87.93%"></i><i class="pt" style="left:89.23%"></i></span><span class="dv"><span class="d good up"><span class="sr">升 </span>0.5%</span></span><span class="ps">2 → 2</span></div><div class="db-row" tabindex="0" data-ord="33" data-delta="0.2517" data-tip="task 711|原版：平均 0.874，通过 0 / 3（trial 0.862 / 0.892 / 0.869）|V0：平均 0.876，通过 1 / 3（trial 0.890 / 0.865 / 0.874）"><code class="tid">711</code><span class="track" style="--n:4"><i class="link" style="left:68.55%;width:0.55%"></i><i class="pt hollow" style="left:68.55%"></i><i class="pt" style="left:69.10%"></i></span><span class="dv"><span class="d good up"><span class="sr">升 </span>0.3%</span></span><span class="ps">0 → 1</span></div><div class="db-row" tabindex="0" data-ord="25" data-delta="0.0665" data-tip="task 497|原版：平均 0.902，通过 0 / 3（trial 0.869 / 0.881 / 0.955）|V0：平均 0.902，通过 0 / 3（trial 0.983 / 0.869 / 0.855）"><code class="tid">497</code><span class="track" style="--n:4"><i class="link" style="left:75.44%;width:0.15%"></i><i class="pt hollow" style="left:75.44%"></i><i class="pt" style="left:75.59%"></i></span><span class="dv"><span class="d good up"><span class="sr">升 </span>0.1%</span></span><span class="ps">0 → 0</span></div><div class="db-row" tabindex="0" data-ord="6" data-delta="-0.4236" data-tip="task 405|原版：平均 0.936，通过 0 / 3（trial 0.929 / 0.935 / 0.945）|V0：平均 0.933，通过 0 / 3（trial 0.903 / 0.962 / 0.933）"><code class="tid">405</code><span class="track" style="--n:4"><i class="link" style="left:83.13%;width:0.99%"></i><i class="pt hollow" style="left:84.12%"></i><i class="pt" style="left:83.13%"></i></span><span class="dv"><span class="d bad down"><span class="sr">降 </span>0.4%</span></span><span class="ps">0 → 0</span></div><div class="db-row" tabindex="0" data-ord="30" data-delta="-0.4674" data-tip="task 705|原版：平均 0.949，通过 2 / 3（trial 0.975 / 0.897 / 0.974）|V0：平均 0.944，通过 1 / 3（trial 1.000 / 0.910 / 0.923）"><code class="tid">705</code><span class="track" style="--n:4"><i class="link" style="left:86.03%;width:1.11%"></i><i class="pt hollow" style="left:87.13%"></i><i class="pt" style="left:86.03%"></i></span><span class="dv"><span class="d bad down"><span class="sr">降 </span>0.5%</span></span><span class="ps">2 → 1</span></div><div class="db-row" tabindex="0" data-ord="24" data-delta="-0.4962" data-tip="task 496|原版：平均 0.994，通过 3 / 3（trial 0.998 / 1.000 / 0.985）|V0：平均 0.989，通过 3 / 3（trial 1.000 / 0.985 / 0.983）"><code class="tid">496</code><span class="track" style="--n:4"><i class="link" style="left:97.32%;width:1.23%"></i><i class="pt hollow" style="left:98.56%"></i><i class="pt" style="left:97.32%"></i></span><span class="dv"><span class="d bad down"><span class="sr">降 </span>0.5%</span></span><span class="ps">3 → 3</span></div><div class="db-row" tabindex="0" data-ord="0" data-delta="-0.7778" data-tip="task 031|原版：平均 0.887，通过 0 / 3（trial 0.863 / 0.924 / 0.874）|V0：平均 0.880，通过 0 / 3（trial 0.874 / 0.874 / 0.892）"><code class="tid">031</code><span class="track" style="--n:4"><i class="link" style="left:70.04%;width:1.72%"></i><i class="pt hollow" style="left:71.77%"></i><i class="pt" style="left:70.04%"></i></span><span class="dv"><span class="d bad down"><span class="sr">降 </span>0.8%</span></span><span class="ps">0 → 0</span></div></div><div class="db-col"><div class="db-axis" aria-hidden="true"><span class="tid">task</span><span class="track ax"><span style="left:0.00%">0.6</span><span style="left:25.00%">0.7</span><span style="left:50.00%">0.8</span><span style="left:75.00%">0.9</span><span style="left:100.00%">1.0</span></span><span class="dv">变化</span><span class="ps">通过</span></div><div class="db-row" tabindex="0" data-ord="28" data-delta="-1.0815" data-tip="task 701|原版：平均 0.996，通过 3 / 3（trial 0.997 / 0.993 / 0.997）|V0：平均 0.985，通过 3 / 3（trial 0.981 / 0.977 / 0.997）"><code class="tid">701</code><span class="track" style="--n:4"><i class="link" style="left:96.20%;width:2.69%"></i><i class="pt hollow" style="left:98.89%"></i><i class="pt" style="left:96.20%"></i></span><span class="dv"><span class="d bad down"><span class="sr">降 </span>1.1%</span></span><span class="ps">3 → 3</span></div><div class="db-row" tabindex="0" data-ord="5" data-delta="-1.1299" data-tip="task 404|原版：平均 0.903，通过 0 / 3（trial 0.932 / 0.899 / 0.878）|V0：平均 0.893，通过 1 / 3（trial 0.858 / 0.938 / 0.882）"><code class="tid">404</code><span class="track" style="--n:4"><i class="link" style="left:73.14%;width:2.55%"></i><i class="pt hollow" style="left:75.69%"></i><i class="pt" style="left:73.14%"></i></span><span class="dv"><span class="d bad down"><span class="sr">降 </span>1.1%</span></span><span class="ps">0 → 1</span></div><div class="db-row" tabindex="0" data-ord="19" data-delta="-1.6833" data-tip="task 446|原版：平均 1.000，通过 3 / 3（trial 1.000 / 1.000 / 1.000）|V0：平均 0.983，通过 3 / 3（trial 1.000 / 0.988 / 0.962）"><code class="tid">446</code><span class="track" style="--n:4"><i class="link" style="left:95.79%;width:4.21%"></i><i class="pt hollow" style="left:100.00%"></i><i class="pt" style="left:95.79%"></i></span><span class="dv"><span class="d bad down"><span class="sr">降 </span>1.7%</span></span><span class="ps">3 → 3</span></div><div class="db-row" tabindex="0" data-ord="8" data-delta="-1.7436" data-tip="task 412|原版：平均 0.952，通过 2 / 3（trial 0.881 / 0.988 / 0.988）|V0：平均 0.935，通过 2 / 3（trial 0.997 / 0.831 / 0.978）"><code class="tid">412</code><span class="track" style="--n:4"><i class="link" style="left:83.86%;width:4.15%"></i><i class="pt hollow" style="left:88.01%"></i><i class="pt" style="left:83.86%"></i></span><span class="dv"><span class="d bad down"><span class="sr">降 </span>1.7%</span></span><span class="ps">2 → 2</span></div><div class="db-row" tabindex="0" data-ord="18" data-delta="-1.8419" data-tip="task 445|原版：平均 0.995，通过 3 / 3（trial 1.000 / 1.000 / 0.986）|V0：平均 0.977，通过 2 / 3（trial 1.000 / 1.000 / 0.931）"><code class="tid">445</code><span class="track" style="--n:4"><i class="link" style="left:94.25%;width:4.58%"></i><i class="pt hollow" style="left:98.83%"></i><i class="pt" style="left:94.25%"></i></span><span class="dv"><span class="d bad down"><span class="sr">降 </span>1.8%</span></span><span class="ps">3 → 2</span></div><div class="db-row" tabindex="0" data-ord="3" data-delta="-2.3622" data-tip="task 401|原版：平均 0.706，通过 0 / 3（trial 0.667 / 0.650 / 0.800）|V0：平均 0.689，通过 0 / 3（trial 0.767 / 0.675 / 0.625）"><code class="tid">401</code><span class="track" style="--n:4"><i class="link" style="left:22.22%;width:4.17%"></i><i class="pt hollow" style="left:26.39%"></i><i class="pt" style="left:22.22%"></i></span><span class="dv"><span class="d bad down"><span class="sr">降 </span>2.4%</span></span><span class="ps">0 → 0</span></div><div class="db-row" tabindex="0" data-ord="14" data-delta="-2.7892" data-tip="task 437|原版：平均 0.926，通过 3 / 3（trial 0.840 / 1.000 / 0.939）|V0：平均 0.900，通过 2 / 3（trial 0.951 / 0.859 / 0.891）"><code class="tid">437</code><span class="track" style="--n:4"><i class="link" style="left:75.09%;width:6.46%"></i><i class="pt hollow" style="left:81.55%"></i><i class="pt" style="left:75.09%"></i></span><span class="dv"><span class="d bad down"><span class="sr">降 </span>2.8%</span></span><span class="ps">3 → 2</span></div><div class="db-row" tabindex="0" data-ord="31" data-delta="-3.0563" data-tip="task 706|原版：平均 0.975，通过 2 / 3（trial 0.939 / 0.993 / 0.993）|V0：平均 0.945，通过 3 / 3（trial 0.945 / 0.966 / 0.925）"><code class="tid">706</code><span class="track" style="--n:4"><i class="link" style="left:86.31%;width:7.45%"></i><i class="pt hollow" style="left:93.76%"></i><i class="pt" style="left:86.31%"></i></span><span class="dv"><span class="d bad down"><span class="sr">降 </span>3.1%</span></span><span class="ps">2 → 3</span></div><div class="db-row" tabindex="0" data-ord="36" data-delta="-3.2362" data-tip="task 714|原版：平均 0.971，通过 1 / 3（trial 0.969 / 0.969 / 0.976）|V0：平均 0.940，通过 0 / 3（trial 0.959 / 0.969 / 0.892）"><code class="tid">714</code><span class="track" style="--n:4"><i class="link" style="left:84.97%;width:7.86%"></i><i class="pt hollow" style="left:92.82%"></i><i class="pt" style="left:84.97%"></i></span><span class="dv"><span class="d bad down"><span class="sr">降 </span>3.2%</span></span><span class="ps">1 → 0</span></div><div class="db-row" tabindex="0" data-ord="34" data-delta="-3.6710" data-tip="task 712|原版：平均 0.956，通过 2 / 3（trial 1.000 / 0.895 / 0.974）|V0：平均 0.921，通过 1 / 3（trial 0.895 / 0.895 / 0.974）"><code class="tid">712</code><span class="track" style="--n:4"><i class="link" style="left:80.26%;width:8.78%"></i><i class="pt hollow" style="left:89.03%"></i><i class="pt" style="left:80.26%"></i></span><span class="dv"><span class="d bad down"><span class="sr">降 </span>3.7%</span></span><span class="ps">2 → 1</span></div><div class="db-row" tabindex="0" data-ord="22" data-delta="-4.5572" data-tip="task 449|原版：平均 0.969，通过 3 / 3（trial 0.958 / 0.988 / 0.963）|V0：平均 0.925，通过 1 / 3（trial 0.917 / 0.958 / 0.900）"><code class="tid">449</code><span class="track" style="--n:4"><i class="link" style="left:81.25%;width:11.04%"></i><i class="pt hollow" style="left:92.29%"></i><i class="pt" style="left:81.25%"></i></span><span class="dv"><span class="d bad down"><span class="sr">降 </span>4.6%</span></span><span class="ps">3 → 1</span></div><div class="db-row" tabindex="0" data-ord="26" data-delta="-7.2292" data-tip="task 498|原版：平均 0.855，通过 0 / 3（trial 0.898 / 0.867 / 0.800）|V0：平均 0.793，通过 0 / 3（trial 0.781 / 0.715 / 0.883）"><code class="tid">498</code><span class="track" style="--n:4"><i class="link" style="left:48.27%;width:15.45%"></i><i class="pt hollow" style="left:63.72%"></i><i class="pt" style="left:48.27%"></i></span><span class="dv"><span class="d bad down"><span class="sr">降 </span>7.2%</span></span><span class="ps">0 → 0</span></div><div class="db-row" tabindex="0" data-ord="12" data-delta="-7.2802" data-tip="task 419|原版：平均 0.929，通过 2 / 3（trial 0.926 / 0.956 / 0.906）|V0：平均 0.862，通过 0 / 3（trial 0.818 / 0.865 / 0.903）"><code class="tid">419</code><span class="track" style="--n:4"><i class="link" style="left:65.45%;width:16.92%"></i><i class="pt hollow" style="left:82.37%"></i><i class="pt" style="left:65.45%"></i></span><span class="dv"><span class="d bad down"><span class="sr">降 </span>7.3%</span></span><span class="ps">2 → 0</span></div><div class="db-row" tabindex="0" data-ord="32" data-delta="-13.1815" data-tip="task 710|原版：平均 0.853，通过 2 / 3（trial 0.912 / 0.919 / 0.729）|V0：平均 0.741，通过 1 / 3（trial 0.725 / 0.752 / 0.746）"><code class="tid">710</code><span class="track" style="--n:4"><i class="link" style="left:35.24%;width:28.13%"></i><i class="pt hollow" style="left:63.37%"></i><i class="pt" style="left:35.24%"></i></span><span class="dv"><span class="d bad down"><span class="sr">降 </span>13.2%</span></span><span class="ps">2 → 1</span></div><div class="db-row" tabindex="0" data-ord="9" data-delta="-14.3300" data-tip="task 413|原版：平均 0.946，通过 2 / 3（trial 0.949 / 0.908 / 0.981）|V0：平均 0.810，通过 1 / 3（trial 0.945 / 0.925 / 0.561）"><code class="tid">413</code><span class="track" style="--n:4"><i class="link" style="left:52.62%;width:33.89%"></i><i class="pt hollow" style="left:86.51%"></i><i class="pt" style="left:52.62%"></i></span><span class="dv"><span class="d bad down"><span class="sr">降 </span>14.3%</span></span><span class="ps">2 → 1</span></div><div class="db-row" tabindex="0" data-ord="15" data-delta="-15.7904" data-tip="task 442|原版：平均 0.985，通过 3 / 3（trial 0.989 / 0.989 / 0.978）|V0：平均 0.830，通过 2 / 3（trial 0.989 / 0.500 / 1.000）"><code class="tid">442</code><span class="track" style="--n:4"><i class="link" style="left:57.41%;width:38.89%"></i><i class="pt hollow" style="left:96.30%"></i><i class="pt" style="left:57.41%"></i></span><span class="dv"><span class="d bad down"><span class="sr">降 </span>15.8%</span></span><span class="ps">3 → 2</span></div><div class="db-row" tabindex="0" data-ord="29" data-delta="-16.0357" data-tip="task 704|原版：平均 0.933，通过 2 / 3（trial 0.993 / 0.844 / 0.963）|V0：平均 0.784，通过 1 / 3（trial 0.469 / 0.987 / 0.895）"><code class="tid">704</code><span class="track" style="--n:4"><i class="link" style="left:45.92%;width:37.42%"></i><i class="pt hollow" style="left:83.33%"></i><i class="pt" style="left:45.92%"></i></span><span class="dv"><span class="d bad down"><span class="sr">降 </span>16.0%</span></span><span class="ps">2 → 1</span></div><div class="db-row" tabindex="0" data-ord="11" data-delta="-24.9231" data-tip="task 417|原版：平均 0.845，通过 1 / 3（trial 0.805 / 0.834 / 0.895）|V0：平均 0.634，通过 0 / 3（trial 0.650 / 0.616 / 0.637）"><code class="tid">417</code><span class="track" style="--n:4"><i class="link" style="left:8.55%;width:52.63%"></i><i class="pt hollow" style="left:61.18%"></i><i class="pt" style="left:8.55%"></i></span><span class="dv"><span class="d bad down"><span class="sr">降 </span>24.9%</span></span><span class="ps">1 → 0</span></div></div></div></div></details></section><nav class="pager" aria-label="其他页面"><span></span><a href="index.html">Held-out 总览</a><a href="v1.html"><small>下一个版本</small>V1<i aria-hidden="true">→</i></a></nav>
+</main>
+<footer class="foot">每测完一个版本更新一次。时间都是美东时间。更新于 12-28 12:35 PM。</footer>
+<script>
+(function(){
+var root=document.documentElement;
+document.getElementById('theme').addEventListener('click',function(){
+  var now=root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  var next=now==='dark'?'light':'dark';root.dataset.theme=next;try{localStorage.setItem('rsi-theme',next)}catch(e){}});
+
+var tip=document.createElement('div');tip.className='tip';tip.hidden=true;document.body.appendChild(tip);
+function show(el,x,y){
+  tip.textContent='';
+  el.dataset.tip.split('|').forEach(function(line,i){var d=document.createElement('div');d.textContent=line;if(!i)d.className='t0';tip.appendChild(d)});
+  tip.hidden=false;
+  var r=tip.getBoundingClientRect(),left,top;
+  if(el.classList.contains('pt')){
+    var q=el.getBoundingClientRect(),box=el.parentNode.getBoundingClientRect(),lab=el.nextElementSibling;
+    var above=lab&&lab.classList.contains('above');
+    x=q.left+q.width/2;y=q.top+q.height/2;
+    left=Math.min(Math.max(x-r.width/2,box.left),box.right-r.width);
+    top=y-r.height-(above?34:14);if(top<8)top=y+(above?14:34)}
+  else{left=x+14;top=y-r.height-12;if(top<8)top=y+18}
+  left=Math.min(Math.max(8,left),innerWidth-r.width-8);
+  tip.style.left=left+'px';tip.style.top=top+'px'}
+document.addEventListener('pointermove',function(e){var el=e.target.closest?e.target.closest('[data-tip]'):null;if(el)show(el,e.clientX,e.clientY);else tip.hidden=true});
+document.addEventListener('pointerdown',function(e){var el=e.target.closest?e.target.closest('[data-tip]'):null;if(el)show(el,e.clientX,e.clientY)});
+root.addEventListener('pointerleave',function(){tip.hidden=true});
+document.addEventListener('focusin',function(e){var el=e.target.closest?e.target.closest('[data-tip]'):null;if(el&&el.matches(':focus-visible')){var r=el.getBoundingClientRect();show(el,r.left+r.width/2-14,r.top)}});
+document.addEventListener('focusout',function(){tip.hidden=true});
+addEventListener('scroll',function(){tip.hidden=true},{passive:true});
+
+document.querySelectorAll('[data-sort]').forEach(function(b){b.addEventListener('click',function(){
+  var box=document.getElementById(b.dataset.box),rows=[].slice.call(box.querySelectorAll('.db-row')),cols=box.querySelectorAll('.db-col');
+  rows.sort(b.dataset.sort==='delta'?function(p,q){return q.dataset.delta-p.dataset.delta||p.dataset.ord-q.dataset.ord}:function(p,q){return p.dataset.ord-q.dataset.ord});
+  var half=Math.ceil(rows.length/2);rows.forEach(function(r,i){cols[i<half?0:1].appendChild(r)});
+  [].forEach.call(b.parentNode.children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})})});
+
+var mx=document.getElementById('mx');
+if(mx){var sel=mx.querySelector('select'),btns=[].slice.call(mx.querySelectorAll('.mx-b')),views=[].slice.call(mx.querySelectorAll('.mx-view'));
+  var known=views.map(function(v){return v.dataset.m});
+  var showMetric=function(m,quiet){views.forEach(function(v){v.classList.toggle('on',v.dataset.m===m)});
+    btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.m===m?'true':'false')});sel.value=m;
+    if(!quiet){try{history.replaceState(null,'','#'+m)}catch(e){}}};
+  var fromHash=function(){var h=location.hash.slice(1);if(known.indexOf(h)>=0)showMetric(h,true)};
+  btns.forEach(function(b){b.addEventListener('click',function(){showMetric(b.dataset.m)})});
+  sel.addEventListener('change',function(){showMetric(sel.value)});
+  addEventListener('hashchange',fromHash);fromHash()}
+})();
+</script>
+</body>
+</html>
