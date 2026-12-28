@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>名词 · Harness RSI 结果</title>
+<title>Terms · Harness RSI results</title>
 <script>try{var t=localStorage.getItem('rsi-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js')</script>
 <style>
 /* idea: a calm logbook. neutral canvas; blue marks data and links; green / red appear only on a change.
@@ -89,13 +89,20 @@ font-variant-numeric:tabular-nums;white-space:nowrap}
 .gate>header{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:14px 18px 12px}
 .gate h3{font-size:15px;font-weight:650}
 .cap{font-size:12.5px;color:var(--ink-2)}
-.vs{margin-left:auto;font-size:12.5px;color:var(--ink-2);white-space:nowrap}
+.vs{margin-left:auto;font-size:12.5px;color:var(--ink-2)}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line);
 border-radius:0 0 var(--r) var(--r);overflow:hidden}
 .stat{background:var(--surface);padding:14px 16px 16px;display:flex;flex-direction:column;gap:5px;min-width:0}
 .stat .k{font-size:12.5px;color:var(--ink-2);white-space:nowrap}
-.stat .v{font-size:28px;line-height:1.15;font-weight:650;letter-spacing:-.01em;white-space:nowrap}
+.stat .v{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 9px;font-size:28px;line-height:1.15;font-weight:650;letter-spacing:-.01em;white-space:nowrap}
+.stat .v .was{font-size:19px;font-weight:500;color:var(--ink-2);letter-spacing:0}
+.stat .v>i{font-style:normal;font-size:16px;font-weight:400;color:var(--ink-3)}
+.stat .v b{font-weight:650}
+.todo{display:inline-block;padding:2px 8px;border-radius:6px;background:var(--wait-soft);color:var(--wait-ink);font-size:12.5px;font-weight:600;letter-spacing:0;line-height:1.5;white-space:nowrap}
+.notice{padding:12px 16px;border-radius:var(--r);background:var(--wait-soft);color:var(--ink);font-size:13.5px;max-width:none}
+.notice b{color:var(--wait-ink)}
 .stat .v small{font-size:14px;font-weight:500;color:var(--ink-2);letter-spacing:0}
+.stat .v .was small{font-size:12.5px}
 .stat .c{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:12.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
 
 .fig{padding:16px 18px 18px;display:flex;flex-direction:column;gap:14px}
@@ -141,7 +148,7 @@ html:not(.js) .mx-pick{display:none}
 .mx-title h4{font-size:17px;font-weight:650}
 .mx-body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:8px 28px;align-items:center}
 .mx-read{display:flex;flex-direction:column}
-.mx-read li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:3px 12px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line)}
+.mx-read li{display:grid;grid-template-columns:66px minmax(0,1fr);gap:3px 12px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line)}
 .mx-read li:first-child{border-top:0}
 .mx-read .who{font-size:13.5px;font-weight:600;color:var(--ink-2)}
 .mx-read li.now .who{color:var(--ink)}
@@ -214,9 +221,10 @@ background:linear-gradient(to right,var(--grid) 1px,transparent 1px) 0 0/calc(10
 .st-task{padding:9px 0;border-top:1px solid var(--line)}
 .st-head{padding-bottom:6px;font-size:11.5px;color:var(--ink-2)}
 .st-head .tid{font-family:var(--sans);font-size:11.5px}
-.lane{display:grid;grid-template-columns:78px minmax(0,1fr) 46px 72px 40px;gap:0 12px;align-items:center;height:26px;border-radius:6px;padding:0 6px}
+.lane{display:grid;grid-template-columns:104px minmax(0,1fr) 46px 72px 40px;gap:0 12px;align-items:center;height:26px;border-radius:6px;padding:0 6px}
 .st-task .lane:hover,.st-task .lane:focus-visible{background:var(--sunk)}
 .lane .who{font-size:12.5px;color:var(--ink-2);white-space:nowrap}
+.lane .who small{margin-left:6px;font-size:11px;color:var(--ink-3)}
 .lane .avg{font-size:13px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
 .st-head .avg{font-size:11.5px;font-weight:400}
 .strip .pt{position:absolute;top:calc(50% + var(--o,0px));width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 1.5px var(--surface)}
@@ -293,6 +301,7 @@ main{padding:24px 14px 56px;gap:48px}
 .st-head .lane .track{height:16px}
 table.num{min-width:0}
 table.num tbody th,table.num thead th:first-child{min-width:8.5em;max-width:10em}
+.tw.few table.num tbody th,.tw.few table.num thead th:first-child{max-width:none}
 th,td{padding:8px 10px}
 .slot{width:64px;margin-left:6px}
 .fig{padding:14px 12px 16px}
@@ -307,15 +316,15 @@ th,td{padding:8px 10px}
 </head>
 <body>
 <header class="top"><div class="top-in">
-<a class="brand" href="index.html">Harness RSI · 结果</a>
-<nav class="nav" aria-label="页面"><a href="index.html">Held-out 总览</a><span class="nav-l">版本</span><a href="v0.html">V0</a><a href="v1.html">V1</a><span class="sep" aria-hidden="true"></span><a href="terms.html" class="on" aria-current="page">名词</a></nav>
-<span class="stamp">更新于 12-28 12:35 PM（美东）</span>
-<button id="theme" class="tbtn" type="button" aria-label="切换深色 / 浅色" title="切换深色 / 浅色"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
+<a class="brand" href="index.html">Harness RSI · Results</a>
+<nav class="nav" aria-label="Pages"><a href="index.html">Held-out overview</a><span class="nav-l">Versions</span><a href="v0.html">V0</a><a href="v1.html">V1</a><span class="sep" aria-hidden="true"></span><a href="terms.html" class="on" aria-current="page">Terms</a></nav>
+<span class="stamp">Updated 12-28 12:51 PM ET</span>
+<button id="theme" class="tbtn" type="button" aria-label="Switch between dark and light" title="Switch between dark and light"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
 </div></header>
 <main>
-<section id="terms"><div class="page-head"><h1>名词</h1></div><dl class="terms"><div><dt>harness</dt><dd>AI agent 外面的那一层：给它看的说明书、它能用的工具、工具返回给它的文字。我们只改这一层，不改模型，不改引擎。</dd></div><div><dt>task / trial</dt><dd>task 是一个做游戏的任务。同一个 task 重复跑几遍，每一遍叫一个 trial（trial 1、2、3）。</dd></div><div><dt>held-out</dt><dd>专门留出来的 37 个 task。找问题时从来不看它们，只用来检查一次修改有没有在别的 task 上变差。</dd></div><div><dt>batch</dt><dd>用来找问题的一小批 task。先在上面跑、读过程、找出 harness 的问题，再改。一个修改版“自己的 batch”就是找出它那些问题的那批 task。</dd></div><div><dt>validator</dt><dd>评分工具。一个评分 AI 打开做完的游戏，按评分清单逐条检查，给出 0–1 的分数和“通过 / 不通过”。本站所有分数都出自同一版 validator。</dd></div><div><dt>token</dt><dd>模型读和写的文字量。“命中缓存”的输入便宜很多。</dd></div><div><dt>计费点数</dt><dd>后端按 token 用量算出的收费单位。</dd></div><div><dt>第一个成功脚本</dt><dd>从 trial 开始，到 agent 第一次成功运行一段脚本，过了多久。</dd></div><div><dt>服务报错</dt><dd>过程中碰到过后端服务出错的 trial 的个数。表里这些 trial 都做完并评了分。</dd></div></dl></section>
+<section id="terms"><div class="page-head"><h1>Terms</h1></div><dl class="terms"><div><dt>harness</dt><dd>The layer around the AI agent: the guidance it reads, the tools it can use, and the text those tools return to it. Only this layer is changed; the model and the engine are not.</dd></div><div><dt>task / trial</dt><dd>A task is one job of making a game. The same task is run several times; each run is a trial (trial 1, 2, 3).</dd></div><div><dt>version</dt><dd>One state of the harness. Original = unchanged. V0, V1, ... = each the version before it plus one group of corrections.</dd></div><div><dt>held-out</dt><dd>37 tasks set aside. They are never read when we look for problems; they only show whether a change made things worse on other tasks.</dd></div><div><dt>batch</dt><dd>A small set of tasks used to find problems: run them, read how the runs went, find the harness problems, then change the harness. A version&#x27;s own batch is the batch its corrections came from.</dd></div><div><dt>before → after</dt><dd>On a version&#x27;s own batch: before = the version it was built on, after = the version itself, on the same tasks.</dd></div><div><dt>validator / score</dt><dd>The grading tool. A grading AI opens the finished game, checks it against a checklist item by item, and gives a score from 0 to 1 and a pass or fail. Every score on this site comes from the same validator version.</dd></div><div><dt>tokens</dt><dd>The amount of text the model reads and writes. Input that hits the cache costs far less.</dd></div><div><dt>billing points</dt><dd>The charging unit the backend works out from the token use.</dd></div><div><dt>first successful script</dt><dd>The time from the start of a trial until the agent first runs a script successfully.</dd></div><div><dt>service error</dt><dd>Number of trials that met an error of the backend service on the way. In these tables those trials were finished and graded.</dd></div></dl></section>
 </main>
-<footer class="foot">每测完一个版本更新一次。时间都是美东时间。更新于 12-28 12:35 PM。</footer>
+<footer class="foot">Updated after every tested version. All times are US Eastern (ET). Last update 12-28 12:51 PM.</footer>
 <script>
 (function(){
 var root=document.documentElement;
